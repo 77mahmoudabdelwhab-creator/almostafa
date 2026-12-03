@@ -250,7 +250,7 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
   linear-gradient(160deg,#10213a,#081220)}
 .hero h1 em{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .lead{color:#c3d0e0}
-.hero .wrap>div>p:first-child{color:#ffd666!important;letter-spacing:.18em}
+.hero .kfs+p{color:#ffd666!important;letter-spacing:.18em}
 .cap{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-inline-start:3px solid var(--gold);border-radius:12px}
 .cap b{color:#ffd666}
 .cap span{color:#b7c6d9}
@@ -338,6 +338,55 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
 .book{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end;box-shadow:var(--shadow)}
 .book h3{grid-column:1/-1}
 @media(max-width:700px){.book{grid-template-columns:1fr}}
+/* ===== phone sizing, badge, shortcuts, folded parts ===== */
+section{padding:56px 0}
+.verse{padding:12px 0 14px}
+.verse .basmala{font-size:clamp(14px,3.8vw,18px)}
+.verse blockquote{font-size:clamp(15px,4.6vw,30px);line-height:2.1;text-wrap:balance}
+.kfs{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,214,102,.5);border-radius:99px;padding:6px 8px;padding-inline-end:22px;margin-bottom:16px}
+.kfs svg{width:48px;height:57px;flex:none;margin-block:-8px}
+.kfs b{display:block;font:800 17px var(--f-display);color:#fff}
+.kfs span{display:block;font-size:13px;color:#ffd666}
+.sim-hero{height:360px}
+.sim .screen{height:380px}
+.adframe{width:min(320px,100%);height:700px}
+.quick{background:#0e1a2b;padding:14px 0}
+.quick .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.quick a{display:grid;justify-items:center;gap:2px;text-decoration:none;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,214,102,.3);border-radius:14px;padding:10px 4px;font-weight:600;font-size:14px;text-align:center}
+.quick i{font-style:normal;font-size:22px}
+details.more{background:transparent;border:0;border-radius:0}
+details.more>summary{background:#fff;color:var(--ink);border:2px dashed var(--gold);border-radius:16px;padding:18px 22px;font:800 18px var(--f-display);align-items:center}
+details.more>.inside{padding-top:30px}
+details.more p{padding:0;color:inherit}
+#tools,#portfolio,#guide{padding:20px 0}
+@media(max-width:600px){
+  section{padding:40px 0}
+  .hero{padding:28px 0 36px}
+  .hero h1{font-size:30px}
+  .hero .lead{font-size:15px;margin:12px 0 18px}
+  .caps{display:none}
+  .sim-hero{height:270px}
+  .sim .screen{height:270px}
+  .sim figcaption{padding:10px 12px}
+  .mine{grid-template-columns:repeat(2,1fr);gap:10px}
+  .mine figcaption{padding:8px 10px}
+  .mine b{font-size:12.5px;line-height:1.5}
+  .mine span{display:none}
+  .v3d{height:360px;min-height:0}
+  .grid4{grid-template-columns:repeat(2,1fr);gap:10px}
+  #services .box{padding:14px}
+  #services .box h3{font-size:15px}
+  #services .box p{font-size:12.5px}
+  #guide .grid4{grid-template-columns:1fr}
+  .fab a{width:50px;height:50px}
+  .fab svg{width:26px;height:26px}
+  .fab .up{width:40px;height:40px}
+  .quick .wrap{gap:6px}
+  .quick a{font-size:12px}
+}
+/* the running machine always fits inside its frame */
+.sim .screen,.sim-hero{display:block!important;overflow:hidden;padding:10px}
+.sim .screen canvas,.sim-hero canvas{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;border-radius:0}
 </style>
 </head>
 <body>
@@ -359,14 +408,10 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
       <a href="#viewer">عرض 360°</a>
       <a href="#mywork">تصاميمنا</a>
       <a href="#services">خدماتنا</a>
-      <a href="#request">حدد طلبك</a>
-      <a href="#guide">دليل العميل</a>
-      <a href="#about">عن المهندس</a>
       <a href="#products">الماكينات</a>
       <a href="#ad">الإعلان</a>
-      <a href="#portfolio">البورتفوليو</a>
-      <a href="#tools">أدوات الحساب</a>
-      <a href="#process">طريقة العمل</a>
+      <a href="#request">حدد طلبك</a>
+      <a href="#about">عن المهندس</a>
       <a href="#faq">أسئلة شائعة</a>
       <a href="#contact">تواصل معنا</a>
     </nav>
@@ -380,12 +425,12 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
   <div class="wrap">
     <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
     <blockquote>﴿ وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ ﴾</blockquote>
-    <cite>سورة التوبة · من الآية 105</cite>
   </div>
 </div>
 <section class="hero" id="home">
   <div class="wrap">
     <div>
+      <div class="kfs"><svg viewBox="0 0 64 76" aria-hidden="true"><circle cx="32" cy="38" r="31" fill="#0d3b35" stroke="#ffd666" stroke-width="2"/><path d="M32 66V24" stroke="#ffd666" stroke-width="2" fill="none"/><g fill="#ffd666"><ellipse cx="27" cy="50" rx="3.4" ry="6.4" transform="rotate(-35 27 50)"/><ellipse cx="37" cy="50" rx="3.4" ry="6.4" transform="rotate(35 37 50)"/><ellipse cx="26" cy="40" rx="3.4" ry="6.4" transform="rotate(-35 26 40)"/><ellipse cx="38" cy="40" rx="3.4" ry="6.4" transform="rotate(35 38 40)"/><ellipse cx="27" cy="30" rx="3.4" ry="6.4" transform="rotate(-30 27 30)"/><ellipse cx="37" cy="30" rx="3.4" ry="6.4" transform="rotate(30 37 30)"/><ellipse cx="32" cy="21" rx="3.4" ry="6.4" transform="rotate(0 32 21)"/></g></svg><div><b>كفر الشيخ · بلد الأرز</b><span>أحسن رز في مصر 🌾</span></div></div>
       <p style="font:500 13px var(--f-mono);color:var(--teal);margin-bottom:10px">DESIGN · BUILD · COMMISSION</p>
       <h1>ماكينات تعبئة <em>الأرز</em> من التصميم إلى التشغيل</h1>
       <p class="lead">نصمم ونصنّع ماكينات تعبئة أرز أوتوماتيك ونصف أوتوماتيك، وماكينات المواد الغذائية من حبوب وبودرة وسوائل، بتصميم SolidWorks كامل ورسومات تنفيذية، وتتسلمها جاهزة للعمل في مصنعك مع التركيب والتدريب.</p>
@@ -396,7 +441,7 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
       </div>
       <div class="caps">
         <div class="cap"><b>SolidWorks</b><span>تصميم ثلاثي الأبعاد ورسومات تنفيذية لكل ماكينة</span></div>
-        <div class="cap"><b>SS 304</b><span>ستانلس للأجزاء الملامسة للأرز</span></div>
+        <div class="cap"><b>SS 304</b><span>ستانلس للأجزاء الملامسة للمنتج</span></div>
         <div class="cap"><b>PLC</b><span>تحكم وشاشة لمس وضبط الوزن بسهولة</span></div>
       </div>
     </div>
@@ -406,6 +451,12 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
     </figure>
   </div>
 </section>
+<nav class="quick" aria-label="اختصارات"><div class="wrap">
+  <a href="#sim"><i>🎬</i>شوفها شغالة</a>
+  <a href="#viewer"><i>🔄</i>لف 360°</a>
+  <a href="#request"><i>📝</i>اطلب ماكينتك</a>
+  <a href="#faq"><i>❓</i>اسأل</a>
+</div></nav>
 
 <section id="sim" class="dark">
   <div class="wrap">
@@ -443,40 +494,46 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
   </div>
 </section>
 
-<section id="about">
+<section id="mywork" class="band">
   <div class="wrap">
     <div class="sec-head">
-      <span class="tag">ABOUT</span>
-      <h2>نبذة عن المهندس</h2>
+      <span class="tag">DESIGN PORTFOLIO</span>
+      <h2>بورتفوليو تصاميم الماكينات</h2>
+      <p>نماذج تصميمية على SolidWorks لماكينة تعبئة الأرز وخط تعبئة السوائل. اضغط على أي صورة لتكبيرها.</p>
     </div>
-    <div class="about">
-      <aside class="me">
-        <div class="avatar" aria-hidden="true">م.م</div>
-        <h3>بشمهندس محمود محمد عبدالوهاب</h3>
-        <span class="tagline">MECHATRONICS ENGINEER</span>
-        <p>مهندس ميكاترونكس، شعبة ميكانيكا. مؤسس المصطفى للحلول الصناعية وتصميم الماكينات.</p>
-      </aside>
-      <div class="bio">
-        <p>أنا مهندس ميكاترونكس شعبة ميكانيكا، أصمم ماكينات التعبئة والتغليف وأشرف على تصنيعها بنفسي، وتخصصي ماكينات تعبئة الأرز الأوتوماتيك ونصف الأوتوماتيك.</p>
-        <p>دراسة الميكاترونكس تجمع الميكانيكا والكهرباء والتحكم في ماكينة واحدة، وهذا ما تحتاجه ماكينة التعبئة: هيكل متين، وحركة دقيقة، ووزن مضبوط، وتحكم سهل على العامل.</p>
-        <p>أبدأ كل مشروع بتصميم كامل على SolidWorks تراجعه قبل التصنيع، وأسلّمك ماكينة مجرّبة بنوع الأرز الخاص بك مع التركيب والتدريب والصيانة.</p>
-        <div class="skills">
-          <div class="skill"><b>التصميم الميكانيكي</b><span>مجسمات ثلاثية الأبعاد وتجميعات ورسومات تنفيذية بالأبعاد والتفاوتات.</span></div>
-          <div class="skill"><b>التحكم والأتمتة</b><span>برمجة PLC وشاشات لمس وحساسات ومحركات ودوائر هوائية.</span></div>
-          <div class="skill"><b>التصنيع والتجميع</b><span>اختيار الخامات وطرق التصنيع، وتجميع الماكينة وتجربتها وتشغيلها.</span></div>
-        </div>
-        <div class="tools-row">
-          <span class="chip">SolidWorks</span><span class="chip">PLC</span><span class="chip">Pneumatics</span><span class="chip">Sheet Metal</span><span class="chip">AutoCAD</span><span class="chip">Stainless Steel Fabrication</span>
-        </div>
-      </div>
+    <div class="mine">
+      <figure><img src="design-rice0.jpg" width="960" height="720" loading="lazy" alt="ماكينة تعبئة الأرز منظور ثلاثي الأبعاد"><figcaption><b>ماكينة تعبئة الأرز · منظور</b><span>المقاس التقريبي 2380 × 2830 × 1070 مم</span></figcaption></figure>
+      <figure><img src="design-rice1.jpg" width="960" height="720" loading="lazy" alt="ماكينة تعبئة الأرز مسقط أمامي"><figcaption><b>ماكينة تعبئة الأرز · مسقط أمامي</b><span>قمع، ميزان، فوهة تعبئة، سير ووحدة لحام</span></figcaption></figure>
+      <figure><img src="design-rice2.jpg" width="960" height="720" loading="lazy" alt="ماكينة تعبئة الأرز مسقط جانبي"><figcaption><b>ماكينة تعبئة الأرز · مسقط جانبي</b><span>هيكل التعبئة ولوحة التحكم</span></figcaption></figure>
+      <figure><img src="design-fill0.jpg" width="960" height="720" loading="lazy" alt="خط تعبئة السوائل منظور ثلاثي الأبعاد"><figcaption><b>خط تعبئة السوائل · منظور</b><span>المقاس التقريبي 2520 × 2520 × 815 مم</span></figcaption></figure>
+      <figure><img src="design-fill1.jpg" width="960" height="720" loading="lazy" alt="خط تعبئة السوائل مسقط أمامي"><figcaption><b>خط تعبئة السوائل · مسقط أمامي</b><span>خزان، 4 فونيات، سير ولوحة تحكم</span></figcaption></figure>
+      <figure><img src="design-fill2.jpg" width="960" height="720" loading="lazy" alt="خط تعبئة السوائل مسقط جانبي"><figcaption><b>خط تعبئة السوائل · مسقط جانبي</b><span>ارتفاع الخزان ومسار الزجاجة</span></figcaption></figure>
     </div>
+    <p class="note">نماذج تصميمية توضيحية، والأبعاد النهائية والتفاصيل التنفيذية تتحدد حسب طلب العميل.</p>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">SERVICES</span><h2>خدماتنا</h2><p>اختار اللي محتاجه، والتفاصيل والمدة والسعر تتحدد في عرض السعر.</p></div>
+    <div class="grid4">
+      <div class="box"><i>📐</i><h3>تصميم ماكينة جديدة</h3><p>من الفكرة إلى مجسم ثلاثي الأبعاد تراجعه قبل التصنيع.</p></div>
+      <div class="box"><i>📄</i><h3>رسومات تنفيذية</h3><p>رسومات بالأبعاد والتفاوتات للورشة.</p></div>
+      <div class="box"><i>🧩</i><h3>تصميم الصاج</h3><p>قطع مثنية وإفراد جاهز للقص والتني.</p></div>
+      <div class="box"><i>🔧</i><h3>تطوير ماكينة قديمة</h3><p>تحسين السرعة أو دقة الوزن أو سهولة التشغيل.</p></div>
+      <div class="box"><i>⚙️</i><h3>رسم قطع الغيار</h3><p>نقيس القطعة التالفة ونرسمها لإعادة تصنيعها.</p></div>
+      <div class="box"><i>🖥️</i><h3>تحكم وأتمتة</h3><p>PLC وشاشة لمس وحساسات ودوائر هوائية.</p></div>
+      <div class="box"><i>🎬</i><h3>محاكاة الحركة</h3><p>تشوف الماكينة بتتحرك على الشاشة قبل ما تتصنع.</p></div>
+      <div class="box"><i>🎓</i><h3>تركيب وتدريب</h3><p>تشغيل في موقعك وتدريب العمال على التنظيف والمعايرة.</p></div>
+    </div>
+    <div class="chips" aria-label="مجالات العمل"><span>🍚 مضارب ومعامل الأرز</span><span>🫘 البقوليات والسكر</span><span>🌶️ الدقيق والتوابل</span><span>🫒 الزيوت</span><span>🧃 العصائر والسوائل</span><span>🧴 المنظفات</span></div>
   </div>
 </section>
 
 <section id="products">
   <div class="wrap">
     <div class="sec-head">
-      <span class="tag">01 / MACHINES</span>
+      <span class="tag">MACHINES</span>
       <h2>اختر الماكينة التي تناسب إنتاجك</h2>
       <p>ثلاثة خطوط رئيسية: أوتوماتيك للإنتاج الكبير، ونصف أوتوماتيك للمشاريع التي تبدأ بتكلفة أقل، وماكينات مواد غذائية لباقي منتجات المصنع.</p>
     </div>
@@ -547,7 +604,7 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
 <section id="ad" class="dark">
   <div class="wrap">
     <div class="sec-head">
-      <span class="tag">02 / LIVE DEMO</span>
+      <span class="tag">LIVE DEMO</span>
       <h2>شاهد الماكينة وهي تعمل</h2>
       <p>إعلان 30 ثانية بالماكينات وهي تعمل. شغّل الصوت، أو احفظه فيديو وانشره.</p>
     </div>
@@ -570,60 +627,6 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
         <span class="status" id="copyStatus" style="color:var(--gold)"></span>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="mywork" class="band">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="tag">DESIGN PORTFOLIO</span>
-      <h2>بورتفوليو تصاميم الماكينات</h2>
-      <p>نماذج تصميمية على SolidWorks لماكينة تعبئة الأرز وخط تعبئة السوائل. اضغط على أي صورة لتكبيرها.</p>
-    </div>
-    <div class="mine">
-      <figure><img src="design-rice0.jpg" width="960" height="720" loading="lazy" alt="ماكينة تعبئة الأرز منظور ثلاثي الأبعاد"><figcaption><b>ماكينة تعبئة الأرز · منظور</b><span>المقاس التقريبي 2380 × 2830 × 1070 مم</span></figcaption></figure>
-      <figure><img src="design-rice1.jpg" width="960" height="720" loading="lazy" alt="ماكينة تعبئة الأرز مسقط أمامي"><figcaption><b>ماكينة تعبئة الأرز · مسقط أمامي</b><span>قمع، ميزان، فوهة تعبئة، سير ووحدة لحام</span></figcaption></figure>
-      <figure><img src="design-rice2.jpg" width="960" height="720" loading="lazy" alt="ماكينة تعبئة الأرز مسقط جانبي"><figcaption><b>ماكينة تعبئة الأرز · مسقط جانبي</b><span>هيكل التعبئة ولوحة التحكم</span></figcaption></figure>
-      <figure><img src="design-fill0.jpg" width="960" height="720" loading="lazy" alt="خط تعبئة السوائل منظور ثلاثي الأبعاد"><figcaption><b>خط تعبئة السوائل · منظور</b><span>المقاس التقريبي 2520 × 2520 × 815 مم</span></figcaption></figure>
-      <figure><img src="design-fill1.jpg" width="960" height="720" loading="lazy" alt="خط تعبئة السوائل مسقط أمامي"><figcaption><b>خط تعبئة السوائل · مسقط أمامي</b><span>خزان، 4 فونيات، سير ولوحة تحكم</span></figcaption></figure>
-      <figure><img src="design-fill2.jpg" width="960" height="720" loading="lazy" alt="خط تعبئة السوائل مسقط جانبي"><figcaption><b>خط تعبئة السوائل · مسقط جانبي</b><span>ارتفاع الخزان ومسار الزجاجة</span></figcaption></figure>
-    </div>
-    <p class="note">نماذج تصميمية توضيحية، والأبعاد النهائية والتفاصيل التنفيذية تتحدد حسب طلب العميل.</p>
-  </div>
-</section>
-<section id="portfolio">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="tag">03 / PORTFOLIO</span>
-      <h2>بورتفوليو التصميم الهندسي</h2>
-      <p>نماذج من تصاميم SolidWorks. افتح أي تصميم لتشاهد المجسم ثلاثي الأبعاد والرسم التنفيذي بالأبعاد وبطاقة العنوان.</p>
-    </div>
-    <div class="filters" style="margin-top:0" role="group" aria-label="فلترة المشاريع">
-      <button class="fbtn pf" data-f="all" aria-pressed="true">الكل</button>
-      <button class="fbtn pf" data-f="auto" aria-pressed="false">أوتوماتيك</button>
-      <button class="fbtn pf" data-f="semi" aria-pressed="false">نصف أوتوماتيك</button>
-      <button class="fbtn pf" data-f="food" aria-pressed="false">مواد غذائية</button>
-      <button class="fbtn pf" data-f="line" aria-pressed="false">خطوط وملحقات</button>
-    </div>
-    <div class="grid3" id="works"></div>
-    <p class="note">التصاميم المعروضة نماذج توضيحية لأسلوب العمل، وتُعدّل بالكامل حسب طلب العميل.</p>
-  </div>
-</section>
-
-<section id="services">
-  <div class="wrap">
-    <div class="sec-head"><span class="tag">SERVICES</span><h2>خدماتنا</h2><p>اختار اللي محتاجه، والتفاصيل والمدة والسعر تتحدد في عرض السعر.</p></div>
-    <div class="grid4">
-      <div class="box"><i>📐</i><h3>تصميم ماكينة جديدة</h3><p>من الفكرة إلى مجسم ثلاثي الأبعاد تراجعه قبل التصنيع.</p></div>
-      <div class="box"><i>📄</i><h3>رسومات تنفيذية</h3><p>رسومات بالأبعاد والتفاوتات للورشة.</p></div>
-      <div class="box"><i>🧩</i><h3>تصميم الصاج</h3><p>قطع مثنية وإفراد جاهز للقص والتني.</p></div>
-      <div class="box"><i>🔧</i><h3>تطوير ماكينة قديمة</h3><p>تحسين السرعة أو دقة الوزن أو سهولة التشغيل.</p></div>
-      <div class="box"><i>⚙️</i><h3>رسم قطع الغيار</h3><p>نقيس القطعة التالفة ونرسمها لإعادة تصنيعها.</p></div>
-      <div class="box"><i>🖥️</i><h3>تحكم وأتمتة</h3><p>PLC وشاشة لمس وحساسات ودوائر هوائية.</p></div>
-      <div class="box"><i>🎬</i><h3>محاكاة الحركة</h3><p>تشوف الماكينة بتتحرك على الشاشة قبل ما تتصنع.</p></div>
-      <div class="box"><i>🎓</i><h3>تركيب وتدريب</h3><p>تشغيل في موقعك وتدريب العمال على التنظيف والمعايرة.</p></div>
-    </div>
-    <div class="chips" aria-label="مجالات العمل"><span>🍚 مضارب ومعامل الأرز</span><span>🫘 البقوليات والسكر</span><span>🌶️ الدقيق والتوابل</span><span>🫒 الزيوت</span><span>🧃 العصائر والسوائل</span><span>🧴 المنظفات</span></div>
   </div>
 </section>
 
@@ -652,22 +655,29 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
   </div>
 </section>
 
-<section id="guide">
+<section id="process" class="dark">
   <div class="wrap">
-    <div class="sec-head"><span class="tag">CLIENT GUIDE</span><h2>دليل العميل</h2><p>إرشادات عامة تساعدك قبل الطلب وبعد الاستلام.</p></div>
-    <div class="grid4">
-      <div class="box"><h3>جهّز قبل ما تكلمنا</h3><ul><li>نوع المنتج وعينة منه</li><li>وزن أو حجم العبوة</li><li>الإنتاج المطلوب في الساعة</li><li>مقاس المكان وارتفاع السقف</li><li>نوع الكهرباء وضغط الهواء المتاح</li></ul></div>
-      <div class="box"><h3>اتفق عليه في عرض السعر</h3><ul><li>الخامات وسمكها</li><li>ماركات الموتورات والتحكم</li><li>مدة التسليم والدفعات</li><li>مدة الضمان وما يشمله</li><li>التدريب والرسومات المسلمة</li></ul></div>
-      <div class="box"><h3>صيانة يومية وأسبوعية</h3><ul><li>تنظيف مسار المنتج بعد الوردية</li><li>مراجعة صفر الميزان</li><li>تصفية مياه فلتر الهواء</li><li>مراجعة شد السير والمسامير</li><li>تشحيم حسب كتالوج كل جزء</li></ul></div>
-      <div class="box"><h3>أمان التشغيل</h3><ul><li>افصل الكهرباء والهواء قبل الصيانة</li><li>لا تشغل بدون أغطية الحماية</li><li>جرّب زر الطوارئ بانتظام</li><li>أبعد الأيدي عن فكوك اللحام</li><li>التشغيل لعامل متدرب فقط</li></ul></div>
+    <div class="sec-head">
+      <span class="tag">WORKFLOW</span>
+      <h2>من الفكرة إلى الماكينة الشغالة</h2>
+      <p>مراحل واضحة، وتشاهد التصميم وتوافق عليه قبل بدء التصنيع.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>استشارة ومعاينة</h3><p>نفهم نوع المنتج والإنتاج المطلوب والمساحة المتاحة وميزانيتك.</p></div>
+      <div class="step"><h3>تصميم SolidWorks</h3><p>مجسم ثلاثي الأبعاد ورسومات تنفيذية تراجعها وتعتمدها.</p></div>
+      <div class="step"><h3>تصنيع وتجميع</h3><p>قص وتشكيل ولحام وتجميع بخامات مختارة، وتركيب الكهرباء والتحكم.</p></div>
+      <div class="step"><h3>تجربة بمنتجك</h3><p>نختبر الوزن أو الحجم والسرعة بمنتجك قبل التسليم.</p></div>
+      <div class="step"><h3>تركيب وتدريب</h3><p>نركّب الماكينة في موقعك وندرّب فريقك على التشغيل والمعايرة.</p></div>
+      <div class="step"><h3>صيانة ودعم</h3><p>ضمان وقطع غيار ومتابعة بعد التسليم وزيارات صيانة دورية.</p></div>
     </div>
   </div>
 </section>
 
 <section id="tools" class="band">
   <div class="wrap">
+<details class="more"><summary>🧮 افتح أدوات الحساب</summary><div class="inside">
     <div class="sec-head">
-      <span class="tag">04 / TOOLS</span>
+      <span class="tag">TOOLS</span>
       <h2>أدوات تساعدك تقرر</h2>
       <p>اعرف الموديل المناسب، واحسب في دقيقة كم توفر الماكينة من تكلفة العمالة.</p>
     </div>
@@ -696,39 +706,106 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
         <p class="note" style="margin:0">الأرقام الافتراضية للتجربة فقط. ضع أرقامك لتحصل على حساب تقريبي، والسعر الفعلي يأتيك في عرض السعر.</p>
       </div>
     </div>
+  </div></details>
   </div>
 </section>
 
-<section id="process" class="dark">
+<section id="portfolio">
+  <div class="wrap">
+<details class="more"><summary>📐 نماذج ورسومات توضيحية إضافية</summary><div class="inside">
+    <div class="sec-head">
+      <span class="tag">PORTFOLIO</span>
+      <h2>بورتفوليو التصميم الهندسي</h2>
+      <p>نماذج من تصاميم SolidWorks. افتح أي تصميم لتشاهد المجسم ثلاثي الأبعاد والرسم التنفيذي بالأبعاد وبطاقة العنوان.</p>
+    </div>
+    <div class="filters" style="margin-top:0" role="group" aria-label="فلترة المشاريع">
+      <button class="fbtn pf" data-f="all" aria-pressed="true">الكل</button>
+      <button class="fbtn pf" data-f="auto" aria-pressed="false">أوتوماتيك</button>
+      <button class="fbtn pf" data-f="semi" aria-pressed="false">نصف أوتوماتيك</button>
+      <button class="fbtn pf" data-f="food" aria-pressed="false">مواد غذائية</button>
+      <button class="fbtn pf" data-f="line" aria-pressed="false">خطوط وملحقات</button>
+    </div>
+    <div class="grid3" id="works"></div>
+    <p class="note">التصاميم المعروضة نماذج توضيحية لأسلوب العمل، وتُعدّل بالكامل حسب طلب العميل.</p>
+  </div></details>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+<details class="more"><summary>📘 افتح دليل العميل</summary><div class="inside">
+    <div class="sec-head"><span class="tag">CLIENT GUIDE</span><h2>دليل العميل</h2><p>إرشادات عامة تساعدك قبل الطلب وبعد الاستلام.</p></div>
+    <div class="grid4">
+      <div class="box"><h3>جهّز قبل ما تكلمنا</h3><ul><li>نوع المنتج وعينة منه</li><li>وزن أو حجم العبوة</li><li>الإنتاج المطلوب في الساعة</li><li>مقاس المكان وارتفاع السقف</li><li>نوع الكهرباء وضغط الهواء المتاح</li></ul></div>
+      <div class="box"><h3>اتفق عليه في عرض السعر</h3><ul><li>الخامات وسمكها</li><li>ماركات الموتورات والتحكم</li><li>مدة التسليم والدفعات</li><li>مدة الضمان وما يشمله</li><li>التدريب والرسومات المسلمة</li></ul></div>
+      <div class="box"><h3>صيانة يومية وأسبوعية</h3><ul><li>تنظيف مسار المنتج بعد الوردية</li><li>مراجعة صفر الميزان</li><li>تصفية مياه فلتر الهواء</li><li>مراجعة شد السير والمسامير</li><li>تشحيم حسب كتالوج كل جزء</li></ul></div>
+      <div class="box"><h3>أمان التشغيل</h3><ul><li>افصل الكهرباء والهواء قبل الصيانة</li><li>لا تشغل بدون أغطية الحماية</li><li>جرّب زر الطوارئ بانتظام</li><li>أبعد الأيدي عن فكوك اللحام</li><li>التشغيل لعامل متدرب فقط</li></ul></div>
+    </div>
+  </div></details>
+  </div>
+</section>
+
+<section id="about">
   <div class="wrap">
     <div class="sec-head">
-      <span class="tag">05 / WORKFLOW</span>
-      <h2>من الفكرة إلى الماكينة الشغالة</h2>
-      <p>مراحل واضحة، وتشاهد التصميم وتوافق عليه قبل بدء التصنيع.</p>
+      <span class="tag">ABOUT</span>
+      <h2>نبذة عن المهندس</h2>
     </div>
-    <div class="steps">
-      <div class="step"><h3>استشارة ومعاينة</h3><p>نفهم نوع الأرز والإنتاج المطلوب والمساحة المتاحة وميزانيتك.</p></div>
-      <div class="step"><h3>تصميم SolidWorks</h3><p>مجسم ثلاثي الأبعاد ورسومات تنفيذية تراجعها وتعتمدها.</p></div>
-      <div class="step"><h3>تصنيع وتجميع</h3><p>قص وتشكيل ولحام وتجميع بخامات مختارة، وتركيب الكهرباء والتحكم.</p></div>
-      <div class="step"><h3>تجربة بالأرز</h3><p>نختبر الوزن والسرعة بنوع الأرز الخاص بك قبل التسليم.</p></div>
-      <div class="step"><h3>تركيب وتدريب</h3><p>نركّب الماكينة في موقعك وندرّب فريقك على التشغيل والمعايرة.</p></div>
-      <div class="step"><h3>صيانة ودعم</h3><p>ضمان وقطع غيار ومتابعة بعد التسليم وزيارات صيانة دورية.</p></div>
+    <div class="about">
+      <aside class="me">
+        <div class="avatar" aria-hidden="true">م.م</div>
+        <h3>بشمهندس محمود محمد عبدالوهاب</h3>
+        <span class="tagline">MECHATRONICS ENGINEER</span>
+        <p>مهندس ميكاترونكس، شعبة ميكانيكا. مؤسس المصطفى للحلول الصناعية وتصميم الماكينات.</p>
+      </aside>
+      <div class="bio">
+        <p>أنا مهندس ميكاترونكس شعبة ميكانيكا، أصمم ماكينات التعبئة والتغليف وأشرف على تصنيعها بنفسي، وأهتم بماكينات تعبئة الأرز والحبوب والبودرة والسوائل، الأوتوماتيك ونصف الأوتوماتيك.</p>
+        <p>دراسة الميكاترونكس تجمع الميكانيكا والكهرباء والتحكم في ماكينة واحدة، وهذا ما تحتاجه ماكينة التعبئة: هيكل متين، وحركة دقيقة، ووزن مضبوط، وتحكم سهل على العامل.</p>
+        <p>أبدأ كل مشروع بتصميم كامل على SolidWorks تراجعه قبل التصنيع، وأسلّمك ماكينة مجرّبة بمنتجك مع التركيب والتدريب والصيانة.</p>
+        <div class="skills">
+          <div class="skill"><b>التصميم الميكانيكي</b><span>مجسمات ثلاثية الأبعاد وتجميعات ورسومات تنفيذية بالأبعاد والتفاوتات.</span></div>
+          <div class="skill"><b>التحكم والأتمتة</b><span>برمجة PLC وشاشات لمس وحساسات ومحركات ودوائر هوائية.</span></div>
+          <div class="skill"><b>التصنيع والتجميع</b><span>اختيار الخامات وطرق التصنيع، وتجميع الماكينة وتجربتها وتشغيلها.</span></div>
+        </div>
+        <div class="tools-row">
+          <span class="chip">SolidWorks</span><span class="chip">PLC</span><span class="chip">Pneumatics</span><span class="chip">Sheet Metal</span><span class="chip">AutoCAD</span><span class="chip">Stainless Steel Fabrication</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap">
-    <div class="sec-head"><span class="tag">06 / FAQ</span><h2>أسئلة يسألها العملاء</h2></div>
+    <div class="sec-head"><span class="tag">FAQ</span><h2>أسئلة يسألها العملاء</h2></div>
+    <div class="filters" style="margin-top:0" role="group" aria-label="تصنيف الأسئلة">
+      <button class="fbtn qf" data-f="gen" aria-pressed="true">عام</button>
+      <button class="fbtn qf" data-f="rice" aria-pressed="false">🍚 الأرز والحبوب</button>
+      <button class="fbtn qf" data-f="liq" aria-pressed="false">🧃 السوائل</button>
+      <button class="fbtn qf" data-f="pow" aria-pressed="false">🌶️ البودرة</button>
+      <button class="fbtn qf" data-f="tech" aria-pressed="false">⚙️ فني</button>
+    </div>
     <div class="faq">
-      <details><summary>كم تستغرق مدة التصنيع؟</summary><p>تعتمد على الموديل والتخصيص. نحدد لك موعد التسليم بعد اعتماد التصميم، ويُكتب في عرض السعر.</p></details>
-      <details><summary>هل تعبئ الماكينة كل أنواع الأرز؟</summary><p>نعم، نضبط رأس التعبئة وسرعة التغذية حسب حبة الأرز (قصير، طويل، بسمتي، مبروم) ونجرّبها بعينتك قبل التسليم.</p></details>
-      <details><summary>هل تصنعون ماكينات لمنتجات غذائية غير الأرز؟</summary><p>نعم، ماكينات لتعبئة السكر والبقوليات والبودرة والتوابل والسوائل والزيوت، بنفس مستوى التصميم والتصنيع بستانلس صالح للأغذية.</p></details>
-      <details><summary>ما الخامات المستخدمة؟</summary><p>ستانلس ستيل 304 لكل الأجزاء التي تلامس الأرز، وهيكل من حديد مدهون أو ستانلس حسب طلبك.</p></details>
-      <details><summary>هل يمكن تصميم ماكينة بمقاس خاص؟</summary><p>نعم. نصمم الماكينة في SolidWorks على مقاس المكان وحجم الكيس الذي تريده، وترى المجسم قبل التنفيذ.</p></details>
-      <details><summary>ماذا عن الضمان وقطع الغيار؟</summary><p>تُسلَّم الماكينة بضمان مكتوب، وتتوفر قطع الغيار الأساسية. تفاصيل المدة تظهر في عرض السعر.</p></details>
-      <details><summary>هل يوجد تركيب وتدريب؟</summary><p>نعم، نركّب الماكينة في موقعك وندرّب فريقك على التشغيل والتنظيف والمعايرة.</p></details>
-      <details><summary>هل أقدر أبدأ بنصف أوتوماتيك وأطور لاحقاً؟</summary><p>نعم، نصمم الماكينة بحيث تضيف لاحقاً وحدة لحام أو سير نقل، أو تنتقل لأوتوماتيك كامل.</p></details>
+      <details data-q="gen"><summary>إيه الماكينات اللي بتصمموها؟</summary><p>ماكينات تعبئة الأرز والحبوب والبقوليات، البودرة والدقيق والتوابل، السوائل والزيوت، ومعاها السيور ووحدات اللحام.</p></details>
+      <details data-q="gen"><summary>كم تستغرق مدة التصنيع؟</summary><p>تعتمد على الماكينة والتخصيص، ويتكتب موعد التسليم في عرض السعر بعد اعتماد التصميم.</p></details>
+      <details data-q="gen"><summary>هل أشوف الماكينة قبل التصنيع؟</summary><p>أيوه، تشوف مجسم ثلاثي الأبعاد على SolidWorks ومحاكاة للحركة وتعتمده.</p></details>
+      <details data-q="gen"><summary>ماذا عن الضمان وقطع الغيار؟</summary><p>مدة الضمان وما يشمله وقطع الغيار تتحدد كتابة في عرض السعر.</p></details>
+      <details data-q="gen"><summary>هل يوجد تركيب وتدريب؟</summary><p>نعم، تركيب في موقعك وتدريب لفريقك على التشغيل والتنظيف والمعايرة.</p></details>
+      <details data-q="gen"><summary>محتاج أجهز إيه قبل الطلب؟</summary><p>نوع المنتج وعينة منه، وزن أو حجم العبوة، الإنتاج المطلوب في الساعة، ومقاسات المكان.</p></details>
+      <details data-q="rice"><summary>هل تعبئ الماكينة كل أنواع الأرز؟</summary><p>يتم ضبط رأس التعبئة وسرعة التغذية حسب الحبة (قصير، طويل، بسمتي) وتجربتها بعينتك.</p></details>
+      <details data-q="rice"><summary>ما الفرق بين الأوتوماتيك ونصف الأوتوماتيك؟</summary><p>نصف الأوتوماتيك العامل يضع الكيس والماكينة تزن وتعبي. الأوتوماتيك يكمل التعبئة واللحام والخروج بأقل تدخل.</p></details>
+      <details data-q="rice"><summary>إيه اللي يأثر على دقة الوزن؟</summary><p>نوع الميزان، ثبات الهيكل، انتظام تغذية المنتج، النظافة، والمعايرة الدورية.</p></details>
+      <details data-q="rice"><summary>هل تنفع للسكر والبقوليات؟</summary><p>غالباً نعم مع ضبط التغذية، ونتأكد بتجربة عينة من المنتج.</p></details>
+      <details data-q="liq"><summary>ما السوائل التي يمكن تعبئتها؟</summary><p>المياه والعصائر والزيوت والخل والمنظفات. السوائل اللزجة مثل العسل تحتاج طريقة ضخ مختلفة.</p></details>
+      <details data-q="liq"><summary>كم فونية تحتاج ماكينتي؟</summary><p>حسب الإنتاج المطلوب وحجم العبوة. النموذج المعروض بأربع فونيات ويمكن تعديل العدد.</p></details>
+      <details data-q="liq"><summary>هل تنفع لأحجام زجاجات مختلفة؟</summary><p>يتم تصميم أدلة السير وارتفاع الفونيات لتكون قابلة للضبط حسب المقاسات المطلوبة.</p></details>
+      <details data-q="liq"><summary>كيف يتم تنظيف خط السوائل؟</summary><p>غسيل الخزان والخط والفونيات بعد الوردية وعند تغيير المنتج، بمواد مناسبة للمنتج والخامة.</p></details>
+      <details data-q="pow"><summary>ما الفرق بين ماكينة البودرة وماكينة الحبوب؟</summary><p>البودرة لا تنساب بسهولة، فتحتاج غالباً تغذية ببريمة وإحكاماً ضد الغبار.</p></details>
+      <details data-q="pow"><summary>هل تنفع للدقيق والتوابل واللبن البودرة؟</summary><p>نعم بتصميم مناسب لكل منتج، مع مراعاة سهولة التنظيف ومنع خلط الروائح.</p></details>
+      <details data-q="tech"><summary>ما الخامات المستخدمة؟</summary><p>ستانلس ستيل 304 للأجزاء الملامسة للمنتج (أو 316L حسب المنتج)، وهيكل حديد مدهون أو ستانلس.</p></details>
+      <details data-q="tech"><summary>ما نوع التحكم؟</summary><p>PLC وشاشة لمس وحساسات ودوائر هوائية، والماركات تتحدد في عرض السعر.</p></details>
+      <details data-q="tech"><summary>محتاج كهرباء وهواء إيه؟</summary><p>يتحدد حسب الموتورات والأسطوانات في تصميم ماكينتك، ويتكتب في عرض السعر.</p></details>
+      <details data-q="tech"><summary>هل ممكن تطوير ماكينة عندي؟</summary><p>نعم، بعد معاينتها نحدد ما يمكن تحسينه.</p></details>
     </div>
   </div>
 </section>
@@ -736,7 +813,7 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
 <section id="contact" class="band">
   <div class="wrap">
     <div class="sec-head">
-      <span class="tag">07 / CONTACT</span>
+      <span class="tag">CONTACT</span>
       <h2>كلّم المهندس مباشرة</h2>
       <p>أسرع طريقة واتساب. اكتب طلبك هنا ليتحول إلى رسالة جاهزة تفتحها بضغطة واحدة.</p>
     </div>
@@ -746,7 +823,7 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
         <p class="role">مهندس تصميم ميكانيكي · ماكينات التعبئة والتغليف</p>
         <div class="phone" id="phoneBig" dir="ltr">010 1702 6743</div>
         <ul class="ways">
-          <li><b>WHATSAPP</b><span>أسرع رد. أرسل نوع الأرز ووزن الكيس والإنتاج المطلوب.</span></li>
+          <li><b>WHATSAPP</b><span>أسرع رد. أرسل نوع المنتج ووزن أو حجم العبوة والإنتاج المطلوب.</span></li>
           <li><b>CALL</b><span>اتصال مباشر للاستفسار الفني والمعاينة.</span></li>
           <li><b>VISIT</b><span>معاينة الموقع وتحديد مكان الماكينة بالتنسيق المسبق.</span></li>
         </ul>
@@ -770,7 +847,7 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
           <label for="qW">وزن الكيس<select id="qW"><option>0.5 كجم</option><option selected>1 كجم</option><option>2 كجم</option><option>5 كجم</option><option>10 كجم</option><option>25 كجم</option></select></label>
         </div>
         <label for="qC">المحافظة أو المدينة<input id="qC" type="text" placeholder="مثال: كفر الشيخ"></label>
-        <label for="qT">تفاصيل إضافية<textarea id="qT" placeholder="الإنتاج المطلوب، نوع الأرز، المساحة المتاحة..."></textarea></label>
+        <label for="qT">تفاصيل إضافية<textarea id="qT" placeholder="الإنتاج المطلوب، نوع المنتج، المساحة المتاحة..."></textarea></label>
         <div class="preview" id="qPrev"></div>
         <div class="cta">
           <a class="btn btn-wa" id="qSend" href="#contact" target="_blank" rel="noopener">إرسال عبر واتساب</a>
@@ -1100,7 +1177,7 @@ roi();
 /* ---------- quote form ---------- */
 function buildMsg(){
   const n=$('#qN').value.trim(), p=$('#qP').value.trim(), c=$('#qC').value.trim(), t=$('#qT').value.trim();
-  const lines=['مرحباً بشمهندس محمود، أريد عرض سعر لماكينة تعبئة أرز.',
+  const lines=['مرحباً بشمهندس محمود، أريد عرض سعر لماكينة تعبئة.',
     n?'الاسم: '+n:'', p?'الموبايل: '+p:'', c?'المكان: '+c:'',
     'نوع الماكينة: '+$('#qM').value, 'وزن الكيس: '+$('#qW').value, t?'تفاصيل: '+t:''].filter(Boolean);
   const msg=lines.join('\n');
@@ -1243,6 +1320,20 @@ if ('IntersectionObserver' in window) {
     document.querySelectorAll('.vm').forEach(x => x.setAttribute('aria-pressed', x === b)); count = 0; started = true; load(b.dataset.m);
   }));
   requestAnimationFrame(render);
+})();
+</script>
+<script>
+(() => {
+  /* question categories */
+  const filter = f => document.querySelectorAll('.faq details').forEach(d => d.hidden = d.dataset.q !== f);
+  document.querySelectorAll('.qf').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.qf').forEach(x => x.setAttribute('aria-pressed', x === b)); filter(b.dataset.f);
+  }));
+  filter('gen');
+  /* a link to a folded section opens it */
+  const open = hash => { const s = hash.length > 1 && document.getElementById(hash.slice(1)); const d = s && s.querySelector('details.more'); if (d) d.open = true; };
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) open(a.getAttribute('href')); });
+  open(location.hash);
 })();
 </script>
 </body>
