@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>المصطفى للحلول الصناعية وتصميم الماكينات</title>
+<meta name="description" content="المصطفى للحلول الصناعية: تصميم ماكينات تعبئة الأرز والمواد الغذائية والسوائل على SolidWorks. بشمهندس محمود محمد عبدالوهاب 01017026743">
+<meta name="theme-color" content="#0a1422">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
@@ -276,6 +279,51 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
 @media(max-width:1200px){.burger{display:block}nav.main{display:none;position:absolute;top:66px;inset-inline:0;background:#0a1422;flex-direction:column;padding:8px 16px 16px;border-bottom:3px solid var(--gold)}nav.main.open{display:flex}.top .btn-gold{display:inline-flex;margin-inline-start:auto}.burger{margin-inline-start:0}}
 @media(max-width:900px){.top .btn-gold{display:none}.burger{margin-inline-start:auto}}
 .fab{inset-inline-start:auto;inset-inline-end:16px}
+/* ===== verse, contact buttons, client sections ===== */
+@media(max-width:1500px){.burger{display:block}nav.main{display:none;position:absolute;top:66px;inset-inline:0;background:#0a1422;flex-direction:column;padding:8px 16px 16px;border-bottom:3px solid var(--gold);max-height:calc(100vh - 70px);overflow:auto}nav.main.open{display:flex}.top .btn-gold{display:inline-flex;margin-inline-start:auto}.burger{margin-inline-start:0}}
+@media(max-width:900px){.top .btn-gold{display:none}.burger{margin-inline-start:auto}}
+.verse{background:linear-gradient(90deg,#06211f,#0d3b35 50%,#06211f);color:#fff;text-align:center;padding:20px 0 16px;border-bottom:2px solid rgba(255,214,102,.55)}
+.verse .basmala{font:700 18px 'Amiri',serif;color:#ffd666}
+.verse blockquote{margin:4px 0;font:700 clamp(21px,3.4vw,32px)/2 'Amiri',serif}
+.verse cite{font-style:normal;font-size:13px;color:#a9d4cb}
+.fab{inset-inline-start:auto;inset-inline-end:16px;bottom:18px;gap:14px}
+.fab a,.fab button{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.85);box-shadow:0 12px 26px -6px rgba(0,0,0,.5);cursor:pointer;padding:0;transition:transform .15s}
+.fab a:hover,.fab button:hover{transform:scale(1.08)}
+.fab .w{background:linear-gradient(145deg,#2ee36f,#128c4a);color:#fff;animation:ring 2.4s infinite}
+.fab .c{background:linear-gradient(145deg,#ffd666,#d99500);color:#1a1200}
+.fab .up{width:44px;height:44px;margin-inline:auto;background:#0e1a2b;color:#fff;font-size:20px}
+.fab .up[hidden]{display:none}
+.fab svg{width:30px;height:30px}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.btn svg{width:20px;height:20px;flex:none}
+#bar{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:var(--gold-grad);z-index:90}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}}
+.box{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);display:grid;gap:8px;align-content:start;transition:transform .2s,border-color .2s}
+.box:hover{transform:translateY(-5px);border-color:var(--gold)}
+.box i{font-style:normal;font-size:30px;line-height:1}
+.box h3{font-size:18px;font-weight:800}
+.box p,.box li{font-size:14px;color:var(--mut)}
+.box ul{margin:0;padding-inline-start:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-weight:600;font-size:14px}
+.mine{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:1000px){.mine{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.mine{grid-template-columns:1fr}}
+.mine figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.mine img{display:block;width:100%;height:auto;aspect-ratio:4/3;cursor:zoom-in;background:#dee0e4}
+.mine figcaption{padding:12px 18px;border-top:4px solid var(--gold)}
+.mine b{display:block;font:800 16px var(--f-display)}
+.mine span{font-size:13px;color:var(--mut)}
+.zoom{position:fixed;inset:0;z-index:120;background:rgba(5,12,22,.92);display:none;place-items:center;padding:16px;cursor:zoom-out}
+.zoom.on{display:grid}
+.zoom img{max-width:min(1000px,100%);max-height:92vh;border-radius:12px}
+.picks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:600px){.picks{grid-template-columns:1fr}}
+.picks label{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.picks input{width:20px;height:20px;flex:none;accent-color:#13766f}
+.picks label:has(input:checked){border-color:var(--teal);background:#eaf7f5}
 </style>
 </head>
 <body>
@@ -294,6 +342,10 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
     </a>
     <nav class="main" id="nav" aria-label="التنقل الرئيسي">
       <a href="#sim">النماذج</a>
+      <a href="#mywork">تصاميمنا</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#request">حدد طلبك</a>
+      <a href="#guide">دليل العميل</a>
       <a href="#about">عن المهندس</a>
       <a href="#products">الماكينات</a>
       <a href="#ad">الإعلان</a>
@@ -309,14 +361,21 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
 </header>
 
 <main>
-<section class="hero" id="home" style="padding-top:56px">
+<div class="verse">
+  <div class="wrap">
+    <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <blockquote>﴿ وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ ﴾</blockquote>
+    <cite>سورة التوبة · من الآية 105</cite>
+  </div>
+</div>
+<section class="hero" id="home">
   <div class="wrap">
     <div>
       <p style="font:500 13px var(--f-mono);color:var(--teal);margin-bottom:10px">DESIGN · BUILD · COMMISSION</p>
       <h1>ماكينات تعبئة <em>الأرز</em> من التصميم إلى التشغيل</h1>
       <p class="lead">نصمم ونصنّع ماكينات تعبئة أرز أوتوماتيك ونصف أوتوماتيك، وماكينات المواد الغذائية من حبوب وبودرة وسوائل، بتصميم SolidWorks كامل ورسومات تنفيذية، وتتسلمها جاهزة للعمل في مصنعك مع التركيب والتدريب.</p>
       <div class="cta">
-        <a class="btn btn-wa" data-wa href="#contact" target="_blank" rel="noopener">واتساب مباشر</a>
+        <a class="btn btn-wa" data-wa href="https://wa.me/201017026743" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path transform="translate(6.1 6.1) scale(.5)" fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1z"/></svg> واتساب مباشر</a>
         <a class="btn btn-gold" href="#ad">شاهد الماكينة وهي تعمل</a>
         <a class="btn btn-line" href="#sim">نماذج SolidWorks</a>
       </div>
@@ -491,6 +550,24 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
   </div>
 </section>
 
+<section id="mywork" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">DESIGN PORTFOLIO</span>
+      <h2>بورتفوليو تصاميم الماكينات</h2>
+      <p>نماذج تصميمية على SolidWorks لماكينة تعبئة الأرز وخط تعبئة السوائل. اضغط على أي صورة لتكبيرها.</p>
+    </div>
+    <div class="mine">
+      <figure><img src="design-rice0.jpg" width="960" height="720" loading="lazy" alt="ماكينة تعبئة الأرز منظور ثلاثي الأبعاد"><figcaption><b>ماكينة تعبئة الأرز · منظور</b><span>المقاس التقريبي 2380 × 2830 × 1070 مم</span></figcaption></figure>
+      <figure><img src="design-rice1.jpg" width="960" height="720" loading="lazy" alt="ماكينة تعبئة الأرز مسقط أمامي"><figcaption><b>ماكينة تعبئة الأرز · مسقط أمامي</b><span>قمع، ميزان، فوهة تعبئة، سير ووحدة لحام</span></figcaption></figure>
+      <figure><img src="design-rice2.jpg" width="960" height="720" loading="lazy" alt="ماكينة تعبئة الأرز مسقط جانبي"><figcaption><b>ماكينة تعبئة الأرز · مسقط جانبي</b><span>هيكل التعبئة ولوحة التحكم</span></figcaption></figure>
+      <figure><img src="design-fill0.jpg" width="960" height="720" loading="lazy" alt="خط تعبئة السوائل منظور ثلاثي الأبعاد"><figcaption><b>خط تعبئة السوائل · منظور</b><span>المقاس التقريبي 2520 × 2520 × 815 مم</span></figcaption></figure>
+      <figure><img src="design-fill1.jpg" width="960" height="720" loading="lazy" alt="خط تعبئة السوائل مسقط أمامي"><figcaption><b>خط تعبئة السوائل · مسقط أمامي</b><span>خزان، 4 فونيات، سير ولوحة تحكم</span></figcaption></figure>
+      <figure><img src="design-fill2.jpg" width="960" height="720" loading="lazy" alt="خط تعبئة السوائل مسقط جانبي"><figcaption><b>خط تعبئة السوائل · مسقط جانبي</b><span>ارتفاع الخزان ومسار الزجاجة</span></figcaption></figure>
+    </div>
+    <p class="note">نماذج تصميمية توضيحية، والأبعاد النهائية والتفاصيل التنفيذية تتحدد حسب طلب العميل.</p>
+  </div>
+</section>
 <section id="portfolio">
   <div class="wrap">
     <div class="sec-head">
@@ -507,6 +584,54 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
     </div>
     <div class="grid3" id="works"></div>
     <p class="note">التصاميم المعروضة نماذج توضيحية لأسلوب العمل، وتُعدّل بالكامل حسب طلب العميل.</p>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">SERVICES</span><h2>خدماتنا</h2><p>اختار اللي محتاجه، والتفاصيل والمدة والسعر تتحدد في عرض السعر.</p></div>
+    <div class="grid4">
+      <div class="box"><i>📐</i><h3>تصميم ماكينة جديدة</h3><p>من الفكرة إلى مجسم ثلاثي الأبعاد تراجعه قبل التصنيع.</p></div>
+      <div class="box"><i>📄</i><h3>رسومات تنفيذية</h3><p>رسومات بالأبعاد والتفاوتات للورشة.</p></div>
+      <div class="box"><i>🧩</i><h3>تصميم الصاج</h3><p>قطع مثنية وإفراد جاهز للقص والتني.</p></div>
+      <div class="box"><i>🔧</i><h3>تطوير ماكينة قديمة</h3><p>تحسين السرعة أو دقة الوزن أو سهولة التشغيل.</p></div>
+      <div class="box"><i>⚙️</i><h3>رسم قطع الغيار</h3><p>نقيس القطعة التالفة ونرسمها لإعادة تصنيعها.</p></div>
+      <div class="box"><i>🖥️</i><h3>تحكم وأتمتة</h3><p>PLC وشاشة لمس وحساسات ودوائر هوائية.</p></div>
+      <div class="box"><i>🎬</i><h3>محاكاة الحركة</h3><p>تشوف الماكينة بتتحرك على الشاشة قبل ما تتصنع.</p></div>
+      <div class="box"><i>🎓</i><h3>تركيب وتدريب</h3><p>تشغيل في موقعك وتدريب العمال على التنظيف والمعايرة.</p></div>
+    </div>
+    <div class="chips" aria-label="مجالات العمل"><span>🍚 مضارب ومعامل الأرز</span><span>🫘 البقوليات والسكر</span><span>🌶️ الدقيق والتوابل</span><span>🫒 الزيوت</span><span>🧃 العصائر والسوائل</span><span>🧴 المنظفات</span></div>
+  </div>
+</section>
+
+<section id="request" class="band">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">YOUR REQUEST</span><h2>حدد طلبك في دقيقة</h2><p>علّم على اللي ينطبق عليك، وابعت القائمة على واتساب.</p></div>
+    <div class="picks" id="picks">
+      <label><input type="checkbox" value="ماكينة تعبئة أرز أوتوماتيك">ماكينة تعبئة أرز أوتوماتيك</label>
+      <label><input type="checkbox" value="ماكينة تعبئة أرز نصف أوتوماتيك">ماكينة تعبئة أرز نصف أوتوماتيك</label>
+      <label><input type="checkbox" value="خط تعبئة سوائل أو زيوت">خط تعبئة سوائل أو زيوت</label>
+      <label><input type="checkbox" value="ماكينة تعبئة بودرة وتوابل">ماكينة تعبئة بودرة وتوابل</label>
+      <label><input type="checkbox" value="سير نقل">سير نقل</label>
+      <label><input type="checkbox" value="وحدة لحام أكياس">وحدة لحام أكياس</label>
+      <label><input type="checkbox" value="طباعة تاريخ الإنتاج">طباعة تاريخ الإنتاج</label>
+      <label><input type="checkbox" value="تطوير أو صيانة ماكينة موجودة">تطوير أو صيانة ماكينة موجودة</label>
+      <label><input type="checkbox" value="رسومات تنفيذية لقطعة">رسومات تنفيذية لقطعة</label>
+      <label><input type="checkbox" value="معاينة في الموقع">معاينة في الموقع</label>
+    </div>
+    <div class="cta" style="margin-top:20px"><a class="btn btn-wa" id="picksSend" target="_blank" rel="noopener" href="https://wa.me/201017026743">ابعت طلبك على واتساب</a><span id="picksCount" style="align-self:center;color:var(--mut)"></span></div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">CLIENT GUIDE</span><h2>دليل العميل</h2><p>إرشادات عامة تساعدك قبل الطلب وبعد الاستلام.</p></div>
+    <div class="grid4">
+      <div class="box"><h3>جهّز قبل ما تكلمنا</h3><ul><li>نوع المنتج وعينة منه</li><li>وزن أو حجم العبوة</li><li>الإنتاج المطلوب في الساعة</li><li>مقاس المكان وارتفاع السقف</li><li>نوع الكهرباء وضغط الهواء المتاح</li></ul></div>
+      <div class="box"><h3>اتفق عليه في عرض السعر</h3><ul><li>الخامات وسمكها</li><li>ماركات الموتورات والتحكم</li><li>مدة التسليم والدفعات</li><li>مدة الضمان وما يشمله</li><li>التدريب والرسومات المسلمة</li></ul></div>
+      <div class="box"><h3>صيانة يومية وأسبوعية</h3><ul><li>تنظيف مسار المنتج بعد الوردية</li><li>مراجعة صفر الميزان</li><li>تصفية مياه فلتر الهواء</li><li>مراجعة شد السير والمسامير</li><li>تشحيم حسب كتالوج كل جزء</li></ul></div>
+      <div class="box"><h3>أمان التشغيل</h3><ul><li>افصل الكهرباء والهواء قبل الصيانة</li><li>لا تشغل بدون أغطية الحماية</li><li>جرّب زر الطوارئ بانتظام</li><li>أبعد الأيدي عن فكوك اللحام</li><li>التشغيل لعامل متدرب فقط</li></ul></div>
+    </div>
   </div>
 </section>
 
@@ -597,9 +722,11 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
           <li><b>VISIT</b><span>معاينة الموقع وتحديد مكان الماكينة بالتنسيق المسبق.</span></li>
         </ul>
         <div class="cta">
-          <a class="btn btn-wa" data-wa href="#contact" target="_blank" rel="noopener">واتساب</a>
-          <a class="btn btn-gold" id="telBtn" href="tel:+201000000000">اتصال</a>
+          <a class="btn btn-wa" data-wa href="https://wa.me/201017026743" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path transform="translate(6.1 6.1) scale(.5)" fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1z"/></svg> واتساب</a>
+          <a class="btn btn-gold" id="telBtn" href="tel:+201017026743"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1z"/></svg> اتصال</a>
           <button class="btn btn-line btn-sm" id="copyPhone" type="button">نسخ الرقم</button>
+          <button class="btn btn-line btn-sm" id="saveContact" type="button">حفظ جهة الاتصال</button>
+          <button class="btn btn-line btn-sm" id="shareSite" type="button">مشاركة الموقع</button>
         </div>
         <span class="status" id="phoneStatus" style="color:var(--gold)"></span>
       </div>
@@ -634,9 +761,11 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
   </div>
 </footer>
 
+<div id="bar"></div>
 <div class="fab">
-  <a class="w" data-wa href="#contact" target="_blank" rel="noopener" aria-label="واتساب">WA</a>
-  <a class="c" id="fabTel" href="tel:+201000000000" aria-label="اتصال">TEL</a>
+  <button class="up" id="toTop" type="button" aria-label="لأعلى الصفحة" hidden>↑</button>
+  <a class="w" data-wa href="https://wa.me/201017026743" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path transform="translate(6.1 6.1) scale(.5)" fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1z"/></svg></a>
+  <a class="c" id="fabTel" href="tel:+201017026743" aria-label="اتصال"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1z"/></svg></a>
 </div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -1081,8 +1210,50 @@ document.querySelectorAll('.sim').forEach(fig => {
 /* gentle reveal while scrolling */
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px' });
-  document.querySelectorAll('.sim,.pcard,.step,.skill,.tool').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  document.querySelectorAll('.sim,.pcard,.step,.skill,.tool,.box,.mine figure').forEach(el => { el.classList.add('reveal'); io.observe(el); });
 }
+</script>
+<div class="zoom" id="zoom" role="dialog" aria-label="صورة مكبرة"><img alt=""></div>
+<script>
+(() => {
+  const q = s => document.querySelector(s);
+  /* scroll progress and back to top */
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    q('#bar').style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+    q('#toTop').hidden = scrollY < 600;
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  q('#toTop').addEventListener('click', () => scrollTo({ top: 0 }));
+  /* request builder */
+  const picks = () => [...document.querySelectorAll('#picks input:checked')].map(i => i.value);
+  const update = () => {
+    const p = picks();
+    const msg = 'مرحباً بشمهندس محمود، ' + (p.length ? 'محتاج:\n- ' + p.join('\n- ') : 'عندي استفسار.');
+    q('#picksSend').href = 'https://wa.me/201017026743?text=' + encodeURIComponent(msg);
+    q('#picksCount').textContent = p.length ? 'اخترت ' + p.length : '';
+  };
+  q('#picks').addEventListener('change', update); update();
+  /* enlarge drawings */
+  const zoom = q('#zoom');
+  document.querySelectorAll('.mine img').forEach(img => img.addEventListener('click', () => { const z = zoom.querySelector('img'); z.src = img.src; z.alt = img.alt; zoom.classList.add('on'); }));
+  zoom.addEventListener('click', () => zoom.classList.remove('on'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') zoom.classList.remove('on'); });
+  /* contact card and sharing */
+  q('#saveContact').addEventListener('click', () => {
+    const card = ['BEGIN:VCARD', 'VERSION:3.0', 'FN:بشمهندس محمود محمد عبدالوهاب', 'ORG:المصطفى للحلول الصناعية', 'TEL;TYPE=CELL:+201017026743', 'URL:' + location.href.split('#')[0], 'END:VCARD'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([card], { type: 'text/vcard;charset=utf-8' })); a.download = 'almostafa.vcf';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  q('#shareSite').addEventListener('click', async () => {
+    const url = location.href.split('#')[0];
+    try {
+      if (navigator.share) await navigator.share({ title: document.title, url });
+      else { await navigator.clipboard.writeText(url); q('#phoneStatus').textContent = 'تم نسخ رابط الموقع'; }
+    } catch (e) { }
+  });
+})();
 </script>
 </body>
 </html>
