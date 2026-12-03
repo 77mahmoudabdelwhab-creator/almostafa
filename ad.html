@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -25,7 +25,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
-<h1>إعلان قصير · 27 ثانية</h1>
+<h1>إعلان قصير · 35 ثانية</h1>
 <div class="stage"><canvas id="cv" width="540" height="960" role="img" aria-label="إعلان متحرك لماكينة تعبئة الأرز من المصطفى للحلول الصناعية"></canvas></div>
 <div class="bar">
   <button class="p" id="play">إيقاف مؤقت</button>
@@ -36,16 +36,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <p id="cap">لسه بتعبّي الأرز بإيدك؟ 🍚
 ماكينات تعبئة أرز ومواد غذائية (حبوب · بودرة · سوائل) أوتوماتيك ونصف أوتوماتيك من المصطفى للحلول الصناعية وتصميم الماكينات.
 وزن دقيق · لحام تلقائي · تركيب وتدريب.
-م. محمود عبدالوهاب
+بشمهندس محمود محمد عبدالوهاب
 واتساب: <bdi dir="ltr">010 1702 6743</bdi></p>
   <div style="margin-top:10px"><button id="copy" style="min-height:38px;font-size:14px">نسخ النص</button> <span id="st"></span></div>
 </div>
-<p class="tip">لتحويله إلى فيديو: افتح هذه الصفحة على تليفونك، شغّل تسجيل الشاشة، واتركه يدور دورة واحدة (27 ثانية)، ثم انشره على فيسبوك أو إنستجرام أو واتساب. الأرقام في الإعلان توضيحية.</p>
+<p class="tip">لتحويله إلى فيديو: افتح هذه الصفحة على تليفونك، شغّل تسجيل الشاشة، واتركه يدور دورة واحدة (35 ثانية)، ثم انشره على فيسبوك أو إنستجرام أو واتساب. الأرقام في الإعلان توضيحية.</p>
 
 <script>
 const PHONE='010 1702 6743';
 const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
-const W=540,H=960,NX=270,BELT=700,BH=130,BW=100,SP=200,T=2.4,LOOP=27;
+const W=540,H=960,NX=270,BELT=700,BH=130,BW=100,SP=200,T=2.4,LOOP=35;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 const fade=(t,a,b,f=.4)=>clamp((t-a)/f)*clamp((b-t)/f);
@@ -162,6 +162,16 @@ function liquidScene(lt){
   if(filling){ ctx.strokeStyle='#e8b923'; ctx.lineWidth=5; for(const dx of [-80,0,80]){ ctx.beginPath(); ctx.moveTo(NX+dx,492); ctx.lineTo(NX+dx,BELT-108*fp); ctx.stroke(); } }
 }
 
+const sims=[{src:'sim-rice.jpg',w:279,h:420,n:81},{src:'sim-filling.jpg',w:323,h:420,n:75}];
+sims.forEach(s=>{ s.img=new Image(); s.img.onload=()=>draw(); s.img.src=s.src; });
+function modelScene(s,lt){
+  if(!s.img.complete||!s.img.naturalWidth) return;
+  ctx.fillStyle='#dfe2e6'; ctx.fillRect(30,262,480,514);
+  const k=Math.min(464/s.w,498/s.h), dw=s.w*k, dh=s.h*k, i=Math.floor(Math.max(lt,0)*20)%s.n;
+  ctx.drawImage(s.img,(i%8)*s.w,Math.floor(i/8)*s.h,s.w,s.h,W/2-dw/2,270,dw,dh);
+  ctx.fillStyle='#e0a106'; ctx.fillRect(30,776,480,6);
+  text('نموذج تصميمي توضيحي · SolidWorks',W/2,814,'700 18px Cairo,sans-serif','#9fb0c4');
+}
 function draw(){
   const bg=ctx.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#16263d'); bg.addColorStop(1,'#0a1422'); ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
   ctx.strokeStyle='rgba(120,150,190,.09)'; ctx.lineWidth=1; for(let x=0;x<=W;x+=45){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
@@ -174,6 +184,8 @@ function draw(){
   ctx.save(); ctx.globalAlpha=sc(t,13,17); if(ctx.globalAlpha>0) liquidScene(t-13); ctx.restore();
   ctx.save(); ctx.globalAlpha=sc(t,17,21); if(ctx.globalAlpha>0) lineScene(t-17,POWDER,true); ctx.restore();
 
+  ctx.save(); ctx.globalAlpha=sc(t,21,25); if(ctx.globalAlpha>0) modelScene(sims[0],t-21); ctx.restore();
+  ctx.save(); ctx.globalAlpha=sc(t,25,29); if(ctx.globalAlpha>0) modelScene(sims[1],t-25); ctx.restore();
   if(t<3.5){ ctx.fillStyle='rgba(10,20,34,'+(.45*fade(t,0,3.5,.5))+')'; ctx.fillRect(0,0,W,H); }
 
   const two=(a,b,l1,l2,s1=46,s2=62)=>{ const al=fade(t,a,b,.45); text(l1,W/2,150,'900 '+s1+'px Cairo,sans-serif','#fff',al); text(l2,W/2,215,'900 '+s2+'px Cairo,sans-serif','#e0a106',al); };
@@ -182,22 +194,24 @@ function draw(){
   two(9,13,'ماكينة تعبئة','نصف أوتوماتيك');
   two(13,17,'تعبئة زيوت','وسوائل غذائية');
   two(17,21,'تعبئة دقيق','وتوابل وبودرة');
-  const ben=fade(t,21,23.9,.4);
+  two(21,25,'تصميم SolidWorks','ماكينة الأرز',40,56);
+  two(25,29,'تصميم SolidWorks','خط تعبئة السوائل',40,50);
+  const ben=fade(t,29,35.6,.4);
   text('✓ أوتوماتيك ونصف أوتوماتيك',W/2,140,'800 30px Cairo,sans-serif','#fff',ben);
   text('✓ أرز · حبوب · بودرة · سوائل',W/2,196,'800 30px Cairo,sans-serif','#fff',ben);
   text('✓ تصميم SolidWorks وتركيب وتدريب',W/2,252,'800 28px Cairo,sans-serif','#fff',ben);
 
-  const ctaA = t>=23.5? clamp((t-23.5)/.5):0;
+  const ctaA = t>=31.5? clamp((t-31.5)/.5):0;
   if(ctaA>0){
     ctx.save(); ctx.globalAlpha=ctaA;
     const pg=ctx.createLinearGradient(0,770,0,H); pg.addColorStop(0,'rgba(14,26,43,0)'); pg.addColorStop(.18,'rgba(14,26,43,.96)'); pg.addColorStop(1,'#0e1a2b'); ctx.fillStyle=pg; ctx.fillRect(0,770,W,H-770);
     ctx.fillStyle='#e0a106'; ctx.fillRect(70,872,400,54); ctx.restore();
     text('اطلب عرض السعر الآن',W/2,818,'900 34px Cairo,sans-serif','#fff',ctaA);
-    text('م. محمود عبدالوهاب',W/2,858,'800 26px Cairo,sans-serif','#e0a106',ctaA);
+    text('بشمهندس محمود محمد عبدالوهاب',W/2,858,'800 26px Cairo,sans-serif','#e0a106',ctaA);
     ctx.save(); ctx.direction='ltr'; text(PHONE,W/2,912,'800 34px Cairo,sans-serif','#1a1200',ctaA); ctx.restore();
   }
   // name watermark + brand strip on every scene
-  text('م. محمود عبدالوهاب',W-20,44,'800 17px Cairo,sans-serif','#e0a106',.95,'right');
+  text('بشمهندس محمود محمد عبدالوهاب',W-20,44,'800 17px Cairo,sans-serif','#e0a106',.95,'right');
   ctx.fillStyle='#0e1a2b'; ctx.fillRect(0,H-26,W,26);
   text('المصطفى للحلول الصناعية وتصميم الماكينات',W/2,H-8,'700 14px Cairo,sans-serif','#9fb0c4',1);
   ctx.fillStyle='rgba(255,255,255,.18)'; ctx.fillRect(0,8,W,4); ctx.fillStyle='#fff'; ctx.fillRect(0,8,W*t/LOOP,4);
@@ -218,7 +232,7 @@ document.getElementById('copy').addEventListener('click',async()=>{
   setTimeout(()=>st.textContent='',4000);
 });
 pb.textContent=playing?'إيقاف مؤقت':'تشغيل';
-t=25; draw();
+t=33; draw();
 if(document.fonts&&document.fonts.load){ Promise.all([document.fonts.load('900 40px Cairo'),document.fonts.load('800 30px Cairo')]).then(()=>draw()).catch(()=>{}); }
 requestAnimationFrame(frame);</script>
 </body>
