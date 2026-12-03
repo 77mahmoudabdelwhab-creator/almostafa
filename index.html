@@ -324,6 +324,20 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
 .picks label{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
 .picks input{width:20px;height:20px;flex:none;accent-color:#13766f}
 .picks label:has(input:checked){border-color:var(--teal);background:#eaf7f5}
+/* ===== hero player, ad frame, 360 viewer, booking ===== */
+.sim-hero{display:grid;place-items:center;background:#dfe2e6!important;aspect-ratio:auto!important;height:440px;padding:8px}
+.sim-hero canvas{max-width:100%;max-height:100%;border-radius:8px}
+.adframe{display:block;width:min(400px,100%);height:830px;border:0;margin-inline:auto}.stage figcaption{font-family:var(--f-body)}
+@media(max-width:480px){.adframe{height:760px}}
+.v3d{position:relative;height:min(70vh,600px);min-height:380px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fff,#cfd7e0);box-shadow:var(--shadow);border:1px solid var(--line)}
+.v3d canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.vctl{position:absolute;bottom:12px;inset-inline-start:12px;display:flex;gap:8px}
+.vctl button{min-width:44px;height:44px;border:0;border-radius:99px;background:#0e1a2b;color:#fff;font:600 16px var(--f-body);cursor:pointer;padding:0 14px}
+.vmsg{position:absolute;inset:0;display:grid;place-items:center;color:#16263d;font-weight:600;pointer-events:none;text-align:center;padding:16px}
+.vmsg:empty{display:none}
+.book{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end;box-shadow:var(--shadow)}
+.book h3{grid-column:1/-1}
+@media(max-width:700px){.book{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -342,6 +356,7 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
     </a>
     <nav class="main" id="nav" aria-label="التنقل الرئيسي">
       <a href="#sim">النماذج</a>
+      <a href="#viewer">عرض 360°</a>
       <a href="#mywork">تصاميمنا</a>
       <a href="#services">خدماتنا</a>
       <a href="#request">حدد طلبك</a>
@@ -376,7 +391,7 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
       <p class="lead">نصمم ونصنّع ماكينات تعبئة أرز أوتوماتيك ونصف أوتوماتيك، وماكينات المواد الغذائية من حبوب وبودرة وسوائل، بتصميم SolidWorks كامل ورسومات تنفيذية، وتتسلمها جاهزة للعمل في مصنعك مع التركيب والتدريب.</p>
       <div class="cta">
         <a class="btn btn-wa" data-wa href="https://wa.me/201017026743" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path transform="translate(6.1 6.1) scale(.5)" fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1z"/></svg> واتساب مباشر</a>
-        <a class="btn btn-gold" href="#ad">شاهد الماكينة وهي تعمل</a>
+        <a class="btn btn-gold" href="#viewer">لف الماكينة 360°</a>
         <a class="btn btn-line" href="#sim">نماذج SolidWorks</a>
       </div>
       <div class="caps">
@@ -386,8 +401,8 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
       </div>
     </div>
     <figure class="stage" style="margin:0">
-      <div class="viewport" id="heroViz"></div>
-      <figcaption><span>RZ-A1 · ماكينة أوتوماتيك رأسية</span><span>نموذج توضيحي ثلاثي الأبعاد</span></figcaption>
+      <div class="viewport sim-hero"><canvas class="player-sheet" data-sheet="sim-rice.jpg" data-w="279" data-h="420" data-n="81" width="279" height="420" role="img" aria-label="ماكينة تعبئة الأرز وهي تعمل"></canvas></div>
+      <figcaption><span>ماكينة تعبئة الأرز · وهي تعمل</span><span>نموذج تصميمي SolidWorks</span></figcaption>
     </figure>
   </div>
 </section>
@@ -409,6 +424,22 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
         <figcaption><div><b>خط تعبئة السوائل · 4 فونيات</b><span>نموذج تصميمي توضيحي، وليس صورة ماكينة مصنّعة</span></div><button type="button">إيقاف</button></figcaption>
       </figure>
     </div>
+  </div>
+</section>
+
+<section id="viewer">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">3D VIEWER</span><h2>لف الماكينة بصباعك 360°</h2><p>مجسم تفاعلي مأخوذ من نموذج SolidWorks. اسحب للدوران، وكبّر بالأزرار.</p></div>
+    <div class="filters" style="margin-top:0">
+      <button class="fbtn vm" data-m="model-rice.json" aria-pressed="true">ماكينة تعبئة الأرز</button>
+      <button class="fbtn vm" data-m="model-filling.json" aria-pressed="false">خط تعبئة السوائل</button>
+    </div>
+    <div class="v3d">
+      <canvas id="gl" aria-label="مجسم ثلاثي الأبعاد تفاعلي"></canvas>
+      <div class="vctl"><button type="button" id="vIn" aria-label="تكبير">+</button><button type="button" id="vOut" aria-label="تصغير">−</button><button type="button" id="vSpin">إيقاف الدوران</button></div>
+      <div class="vmsg" id="vMsg">جاري التحميل...</div>
+    </div>
+    <div class="cta" style="margin-top:18px"><a class="btn btn-wa" data-wa target="_blank" rel="noopener" href="https://wa.me/201017026743">عايز ماكينة زي دي</a></div>
   </div>
 </section>
 
@@ -518,19 +549,11 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
     <div class="sec-head">
       <span class="tag">02 / LIVE DEMO</span>
       <h2>شاهد الماكينة وهي تعمل</h2>
-      <p>عرض تشغيلي متحرك لخط التعبئة: التغذية، الوزن، التعبئة، اللحام ثم عدّ الإنتاج. استخدمه كإعلان وانسخ النصوص الجاهزة بجواره.</p>
+      <p>إعلان 30 ثانية بالماكينات وهي تعمل. شغّل الصوت، أو احفظه فيديو وانشره.</p>
     </div>
     <div class="adgrid">
       <div>
-        <div class="player">
-          <canvas id="adCanvas" width="1280" height="720" aria-label="عرض متحرك لماكينة تعبئة الأرز أثناء العمل" role="img"></canvas>
-          <div class="cap-bar" id="adCap">...</div>
-          <div class="ctrl">
-            <button id="adPlay" aria-label="إيقاف مؤقت">❚❚</button>
-            <div class="prog"><i id="adProg"></i></div>
-            <span id="adTime">00:00</span>
-          </div>
-        </div>
+        <iframe class="adframe" src="ad.html?embed=1" title="الإعلان القصير" loading="lazy"></iframe>
       </div>
       <div class="adcopy">
         <div class="copy"><h4>نص إعلان فيسبوك</h4><p id="c1">وفّر العمالة وزد الإنتاج 🍚
@@ -543,7 +566,7 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
         <div class="copy"><h4>نص للحملة الممولة</h4><p id="c3">من الوزن اليدوي إلى خط تعبئة كامل.
 بشمهندس محمود محمد عبدالوهاب يصمم لك الماكينة على مقاس إنتاجك.
 عرض سعر مجاني + معاينة تصميم ثلاثي الأبعاد قبل التصنيع.</p><button class="btn btn-gold btn-sm" data-copy="c3">نسخ النص</button></div>
-        <a class="btn btn-line btn-sm" href="ad.html" style="color:#fff">افتح الإعلان القصير (9:16)</a>
+        <a class="btn btn-line btn-sm" href="ad.html" style="color:#fff">افتح الإعلان بحجم كامل</a>
         <span class="status" id="copyStatus" style="color:var(--gold)"></span>
       </div>
     </div>
@@ -618,6 +641,12 @@ header.top{background:rgba(10,20,34,.86);backdrop-filter:blur(12px);-webkit-back
       <label><input type="checkbox" value="تطوير أو صيانة ماكينة موجودة">تطوير أو صيانة ماكينة موجودة</label>
       <label><input type="checkbox" value="رسومات تنفيذية لقطعة">رسومات تنفيذية لقطعة</label>
       <label><input type="checkbox" value="معاينة في الموقع">معاينة في الموقع</label>
+    </div>
+    <div class="book">
+      <h3>📞 احجز مكالمة</h3>
+      <label>اليوم المناسب<input type="date" id="bkDay"></label>
+      <label>الوقت<select id="bkTime"><option>الصبح (10 - 12)</option><option>الضهر (12 - 4)</option><option>العصر (4 - 7)</option><option>بالليل (7 - 10)</option></select></label>
+      <a class="btn btn-gold" id="bkSend" target="_blank" rel="noopener" href="https://wa.me/201017026743">ابعت طلب المكالمة</a>
     </div>
     <div class="cta" style="margin-top:20px"><a class="btn btn-wa" id="picksSend" target="_blank" rel="noopener" href="https://wa.me/201017026743">ابعت طلبك على واتساب</a><span id="picksCount" style="align-self:center;color:var(--mut)"></span></div>
   </div>
@@ -806,7 +835,7 @@ const waLink = msg => 'https://wa.me/' + CONFIG.wa + '?text=' + encodeURICompone
 $('#phoneBig').textContent = CONFIG.phoneShow;
 $('#telBtn').href = 'tel:' + CONFIG.phoneTel;
 $('#fabTel').href = 'tel:' + CONFIG.phoneTel;
-$$('[data-wa]').forEach(a => a.href = waLink('مرحباً بشمهندس محمود، أريد الاستفسار عن ماكينات تعبئة الأرز.'));
+$$('[data-wa]').forEach(a => a.href = waLink('السلام عليكم بشمهندس محمود 👋\nشفت موقع المصطفى للحلول الصناعية وحابب أستفسر.\nالاسم:\nالنشاط:\nالمنتج اللي عايز أعبيه:\nوزن أو حجم العبوة:\nالمحافظة:'));
 
 async function copyText(text, srcEl, statusEl, okMsg){
   try { await navigator.clipboard.writeText(text); statusEl.textContent = okMsg; }
@@ -992,7 +1021,7 @@ const WORKS = [
 ];
 WORKS.forEach(w => { w.boxes = machine(w.p); });
 
-$('#heroViz').innerHTML = isoSVG(WORKS[0].boxes);
+
 
 function renderWorks(f='all'){
   $('#works').innerHTML = WORKS.map((w,i)=>({w,i})).filter(({w})=>f==='all'||w.cat===f).map(({w,i}) =>
@@ -1082,132 +1111,20 @@ $('#quote').addEventListener('submit', e=>e.preventDefault());
 $('#qCopy').addEventListener('click', ()=>copyText(buildMsg(), $('#qPrev'), $('#qStatus'), 'تم نسخ الرسالة'));
 buildMsg();
 
-/* ---------- ad canvas ---------- */
-(function(){
-  const cv=$('#adCanvas'), ctx=cv.getContext('2d');
-  const CAPS=['الأرز يُغذّى تلقائياً من القمع إلى رأس التعبئة','وزن دقيق لكل كيس بميزان ديجيتال','لحام وإغلاق الكيس وخروجه على السير','عدّاد إنتاج مباشر وتشغيل بلا توقف'];
-  const LOOP=20, T=2.4, SP=150, NX=330, BELT=330, BH=90, BW=70;
-  let t=0, playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, last=0, visible=true, capIdx=-1;
-  const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
-  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-
-  function bag(x,fill,sealed,e){
-    const top=BELT-BH;
-    ctx.save();
-    if(sealed){
-      const g=ctx.createLinearGradient(x-BW/2,0,x+BW/2,0); g.addColorStop(0,'#efe6cf'); g.addColorStop(.5,'#fbf6e8'); g.addColorStop(1,'#e2d7ba');
-      ctx.fillStyle=g; ctx.strokeStyle='#bfb18a'; ctx.lineWidth=1.5;
-      ctx.beginPath(); ctx.rect(x-BW/2,top,BW,BH); ctx.fill(); ctx.stroke();
-      ctx.fillStyle='#16263d'; ctx.fillRect(x-BW/2+8,top+26,BW-16,34);
-      ctx.fillStyle='#e0a106'; ctx.font='800 13px Cairo,sans-serif'; ctx.textAlign='center'; ctx.fillText('المصطفى',x,top+41);
-      ctx.fillStyle='#fff'; ctx.font='600 11px Cairo,sans-serif'; ctx.fillText('أرز 1 كجم',x,top+55);
-      ctx.strokeStyle='#bfb18a'; ctx.beginPath(); for(let i=0;i<=7;i++){ const px=x-BW/2+i*(BW/7); ctx.lineTo(px,top+(i%2?7:2)); } ctx.stroke();
-    } else {
-      ctx.fillStyle='rgba(255,255,255,.10)'; ctx.strokeStyle='#c9d4e0'; ctx.lineWidth=1.5;
-      ctx.beginPath(); ctx.rect(x-BW/2,top,BW,BH); ctx.fill();
-      if(fill>0){
-        const h=BH*.88*fill; ctx.save(); ctx.beginPath(); ctx.rect(x-BW/2,top,BW,BH); ctx.clip();
-        const g=ctx.createLinearGradient(0,BELT-h,0,BELT); g.addColorStop(0,'#fbe9b4'); g.addColorStop(1,'#e8c869');
-        ctx.fillStyle=g; ctx.fillRect(x-BW/2,BELT-h,BW,h);
-        ctx.fillStyle='rgba(255,255,255,.35)'; for(let i=0;i<14;i++){ const px=x-BW/2+((i*37)%BW), py=BELT-((i*23)%Math.max(h,1)); ctx.fillRect(px,py,3,1.6); }
-        ctx.restore();
-      }
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  function draw(){
-    const W=800,H=450, k=cv.width/W; ctx.setTransform(k,0,0,k,0,0);
-    const bg=ctx.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#16263d'); bg.addColorStop(1,'#0b1626'); ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
-    ctx.strokeStyle='rgba(120,150,190,.10)'; ctx.lineWidth=1; for(let x=0;x<=W;x+=50){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,400); ctx.stroke(); }
-    ctx.fillStyle='#0a1422'; ctx.fillRect(0,400,W,50);
-    ctx.fillStyle='rgba(224,161,6,.55)'; ctx.fillRect(0,400,W,3);
-
-    const c=Math.floor(t/T), p=(t%T)/T, e=ease(clamp(p/.35));
-    const filling = p>.4&&p<.95, fl=clamp((p-.4)/.55);
-
-    // posts
-    ctx.fillStyle='#8fa0b0'; ctx.fillRect(NX-84,95,12,251); ctx.fillRect(NX+72,95,12,251);
-    ctx.fillStyle='#b4c2ce'; ctx.fillRect(NX-84,95,5,251); ctx.fillRect(NX+72,95,5,251);
-    // belt
-    ctx.fillStyle='#262d38'; ctx.fillRect(0,BELT,W,16);
-    const off=((c+e)*SP)%30; ctx.fillStyle='#3d4757'; for(let x=-30+off;x<W;x+=30) ctx.fillRect(x,BELT+2,14,12);
-    ctx.fillStyle='#8fa0b0'; for(const lx of [60,260,460,660]) ctx.fillRect(lx,BELT+16,10,54);
-    ctx.fillStyle='#343d4b'; ctx.fillRect(0,BELT+16,W,5);
-
-    // bags
-    for(let s=-3;s<=5;s++){
-      const x=NX+(s-1+e)*SP; if(x<-60||x>W+60) continue;
-      if(s>=1) bag(x,1,true,e);
-      else if(s===0) bag(x,fl*(p>=.4?1:0),false,e);
-      else bag(x,0,false,e);
-    }
-    // stream + particles
-    if(filling){
-      const topY=BELT-BH*.88*fl;
-      ctx.fillStyle='rgba(240,194,74,.55)'; ctx.fillRect(NX-3,222,6,Math.max(topY-222,0));
-      ctx.fillStyle='#f6d36a';
-      for(let i=0;i<22;i++){ const ph=(t*5+i*.137)%1; const y=222+ph*(topY-222); const x=NX+Math.sin(i*12.9+t*9)*7*(.4+ph); ctx.beginPath(); ctx.arc(x,y,2.2,0,6.283); ctx.fill(); }
-    }
-    // funnel + nozzle
-    ctx.fillStyle='#8fa0b0'; ctx.beginPath(); ctx.moveTo(NX-38,175); ctx.lineTo(NX+38,175); ctx.lineTo(NX+13,208); ctx.lineTo(NX-13,208); ctx.closePath(); ctx.fill();
-    ctx.fillStyle='#2aa39b'; ctx.fillRect(NX-13,206,26,16);
-    // body
-    const bgd=ctx.createLinearGradient(NX-72,0,NX+72,0); bgd.addColorStop(0,'#c9d5df'); bgd.addColorStop(.5,'#eef3f7'); bgd.addColorStop(1,'#a9b8c5');
-    ctx.fillStyle=bgd; ctx.fillRect(NX-72,95,144,82); ctx.strokeStyle='#6d7f91'; ctx.lineWidth=1.5; ctx.strokeRect(NX-72,95,144,82);
-    // hopper
-    ctx.save(); ctx.beginPath(); ctx.moveTo(NX-100,24); ctx.lineTo(NX+100,24); ctx.lineTo(NX+44,95); ctx.lineTo(NX-44,95); ctx.closePath();
-    ctx.fillStyle=bgd; ctx.fill(); ctx.clip();
-    const lvl=44+(filling?fl*12:0)+Math.sin(t*3)*1.5; ctx.fillStyle='#f0c24a'; ctx.fillRect(NX-110,lvl,220,80);
-    ctx.fillStyle='rgba(255,255,255,.4)'; for(let i=0;i<20;i++) ctx.fillRect(NX-90+((i*53)%180),lvl+((i*17)%40),3,1.6);
-    ctx.restore();
-    ctx.strokeStyle='#6d7f91'; ctx.beginPath(); ctx.moveTo(NX-100,24); ctx.lineTo(NX+100,24); ctx.lineTo(NX+44,95); ctx.lineTo(NX-44,95); ctx.closePath(); ctx.stroke();
-    // panel
-    ctx.fillStyle='#0e1a2b'; ctx.fillRect(NX-56,108,76,48);
-    ctx.fillStyle='#2aa39b'; ctx.font='500 11px "IBM Plex Mono",monospace'; ctx.textAlign='left';
-    ctx.fillText('BAGS',NX-50,125); ctx.fillStyle='#f6d36a'; ctx.font='500 20px "IBM Plex Mono",monospace'; ctx.fillText(String(120+c).padStart(5,'0'),NX-50,147);
-    ctx.fillStyle=Math.floor(t*2)%2?'#3ddc84':'#1d6f43'; ctx.beginPath(); ctx.arc(NX+40,120,6,0,6.283); ctx.fill();
-    ctx.fillStyle='#e0a106'; ctx.fillRect(NX+30,136,22,6); ctx.fillStyle='#16263d'; ctx.font='800 9px Cairo,sans-serif'; ctx.textAlign='center'; ctx.fillText('المصطفى',NX+41,167);
-    // rate chip
-    ctx.fillStyle='rgba(224,161,6,.95)'; ctx.fillRect(560,40,200,52); ctx.fillStyle='#1a1200'; ctx.textAlign='right';
-    ctx.font='900 24px Cairo,sans-serif'; ctx.fillText('25 كيس / دقيقة',748,66); ctx.font='700 12px Cairo,sans-serif'; ctx.fillText('مثال توضيحي · RZ-A1',748,84);
-    // brand
-    ctx.fillStyle='#fff'; ctx.textAlign='right'; ctx.font='900 20px Cairo,sans-serif'; ctx.fillText('المصطفى للحلول الصناعية',776,436);
-    ctx.fillStyle='#9fb0c4'; ctx.textAlign='left'; ctx.font='500 12px "IBM Plex Mono",monospace'; ctx.fillText('AL-MOSTAFA · RICE PACKING MACHINES',24,436);
-
-    const ci=Math.min(3,Math.floor(t/5)); if(ci!==capIdx){ capIdx=ci; $('#adCap').textContent=CAPS[ci]; }
-    $('#adProg').style.width=(t/LOOP*100)+'%';
-    const sec=Math.floor(t); $('#adTime').textContent='00:'+String(sec).padStart(2,'0')+' / 00:'+LOOP;
-  }
-  function frame(ts){
-    if(!last) last=ts; const dt=Math.min((ts-last)/1000,.1); last=ts;
-    if(playing&&visible){ t=(t+dt)%LOOP; }
-    if(playing&&visible) draw();
-    requestAnimationFrame(frame);
-  }
-  const btn=$('#adPlay');
-  btn.addEventListener('click',()=>{ playing=!playing; btn.textContent=playing?'❚❚':'▶'; btn.setAttribute('aria-label',playing?'إيقاف مؤقت':'تشغيل'); });
-  btn.textContent=playing?'❚❚':'▶';
-  new IntersectionObserver(es=>{ visible=es[0].isIntersecting; }).observe(cv);
-  t=7.9; draw(); // resting frame mid-fill
-  requestAnimationFrame(frame);
-})();
 </script>
 <script>
 /* sprite players for the SolidWorks simulations (8 frames per row, 10 fps) */
-document.querySelectorAll('.sim').forEach(fig => {
-  const cv = fig.querySelector('canvas'), btn = fig.querySelector('button'), g = cv.getContext('2d');
+document.querySelectorAll('.sim canvas,.player-sheet').forEach(cv => {
+  const btn = cv.closest('.sim') && cv.closest('.sim').querySelector('button'), g = cv.getContext('2d');
   const w = +cv.dataset.w, h = +cv.dataset.h, n = +cv.dataset.n, img = new Image();
-  let i = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, playing = true;
   const draw = () => g.drawImage(img, (i % 8) * w, Math.floor(i / 8) * h, w, h, 0, 0, w, h);
+  g.fillStyle = '#16263d'; g.textAlign = 'center'; g.font = '600 18px sans-serif'; g.fillText('جاري تحميل الماكينة...', w / 2, h / 2);
   img.onload = () => { draw(); setInterval(() => { if (playing && !document.hidden) { i = (i + 1) % n; draw(); } }, 100); };
+  img.onerror = () => { g.clearRect(0, 0, w, h); g.fillText('اعمل تحديث للصفحة', w / 2, h / 2); };
   img.src = cv.dataset.sheet;
-  const label = () => btn.textContent = playing ? 'إيقاف' : 'تشغيل';
-  btn.addEventListener('click', () => { playing = !playing; label(); });
-  label();
-});
-/* gentle reveal while scrolling */
+  if (btn) btn.addEventListener('click', () => { playing = !playing; btn.textContent = playing ? 'إيقاف' : 'تشغيل'; });
+});/* gentle reveal while scrolling */
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px' });
   document.querySelectorAll('.sim,.pcard,.step,.skill,.tool,.box,.mine figure').forEach(el => { el.classList.add('reveal'); io.observe(el); });
@@ -1253,6 +1170,79 @@ if ('IntersectionObserver' in window) {
       else { await navigator.clipboard.writeText(url); q('#phoneStatus').textContent = 'تم نسخ رابط الموقع'; }
     } catch (e) { }
   });
+})();
+</script>
+<script>
+(() => {
+  const q = s => document.querySelector(s);
+  /* call booking */
+  const book = () => {
+    const d = q('#bkDay').value;
+    q('#bkSend').href = 'https://wa.me/201017026743?text=' + encodeURIComponent('السلام عليكم بشمهندس محمود، حابب أحجز مكالمة.\nاليوم: ' + (d || 'أي يوم') + '\nالوقت: ' + q('#bkTime').value);
+  };
+  q('#bkDay').min = new Date().toISOString().slice(0, 10);
+  q('#bkDay').addEventListener('input', book); q('#bkTime').addEventListener('change', book); book();
+
+  /* 360 viewer: plain WebGL, meshes exported from the SolidWorks parts */
+  const cv = q('#gl'), msg = q('#vMsg'), gl = cv.getContext('webgl', { antialias: true });
+  if (!gl) { msg.textContent = 'جهازك مش بيدعم العرض ثلاثي الأبعاد'; return; }
+  const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, shader(gl.VERTEX_SHADER, 'attribute vec3 p,n,c;uniform mat3 r;uniform vec3 mid;uniform vec2 k;varying vec3 col;void main(){vec3 v=r*(p-mid),m=normalize(r*n);float l=.42+.5*abs(dot(m,normalize(vec3(.35,.55,.75))))+.12*abs(m.y);col=c*l+vec3(.04);gl_Position=vec4(v.x*k.x,v.y*k.y,-v.z*k.y*.45,1.);}'));
+  gl.attachShader(pr, shader(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec3 col;void main(){gl_FragColor=vec4(col,1.);}'));
+  gl.linkProgram(pr); gl.useProgram(pr); gl.enable(gl.DEPTH_TEST);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  ['p', 'n', 'c'].forEach((name, i) => { const a = gl.getAttribLocation(pr, name); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 36, i * 12); });
+  const uR = gl.getUniformLocation(pr, 'r'), uMid = gl.getUniformLocation(pr, 'mid'), uK = gl.getUniformLocation(pr, 'k');
+  let count = 0, mid = [0, 0, 0], size = 1, yaw = .75, pitch = .38, zoom = 1, spin = true, seen = false, started = false, wanted = 'model-rice.json';
+
+  async function load(file) {
+    wanted = file; msg.textContent = 'جاري التحميل...';
+    try {
+      const bodies = await (await fetch(file)).json();
+      if (file !== wanted) return;
+      const data = [], lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+      for (const b of bodies) for (let i = 0; i + 8 < b.v.length; i += 9) {
+        const v = b.v.slice(i, i + 9), u = [v[3] - v[0], v[4] - v[1], v[5] - v[2]], w = [v[6] - v[0], v[7] - v[1], v[8] - v[2]];
+        const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], len = Math.hypot(...n) || 1;
+        for (let j = 0; j < 9; j += 3) {
+          for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], v[j + a]); hi[a] = Math.max(hi[a], v[j + a]); }
+          data.push(v[j], v[j + 1], v[j + 2], n[0] / len, n[1] / len, n[2] / len, b.c[0] / 255, b.c[1] / 255, b.c[2] / 255);
+        }
+      }
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+      count = data.length / 9; mid = lo.map((x, a) => (x + hi[a]) / 2); size = Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]);
+      msg.textContent = '';
+    } catch (e) { msg.textContent = 'تعذر تحميل المجسم، اعمل تحديث للصفحة'; }
+  }
+  function render() {
+    if (seen && count) {
+      if (spin) yaw += .006;
+      const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
+      gl.uniformMatrix3fv(uR, false, [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy]);
+      gl.uniform3fv(uMid, mid);
+      const fit = 1.75 * zoom / size, m = Math.min(w, h);
+      gl.uniform2f(uK, fit * m / w, fit * m / h);
+      gl.drawArrays(gl.TRIANGLES, 0, count);
+    }
+    requestAnimationFrame(render);
+  }
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen && !started) { started = true; load(wanted); } }, { rootMargin: '200px' }).observe(cv);
+  let drag = null;
+  const setSpin = v => { spin = v; q('#vSpin').textContent = v ? 'إيقاف الدوران' : 'دوّر'; };
+  cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); setSpin(false); });
+  cv.addEventListener('pointermove', e => { if (!drag) return; yaw += (e.clientX - drag[0]) * .01; pitch = Math.max(-.2, Math.min(1.4, pitch + (e.clientY - drag[1]) * .008)); drag = [e.clientX, e.clientY]; });
+  ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => drag = null));
+  const z = f => zoom = Math.max(.6, Math.min(2.6, zoom * f));
+  q('#vIn').addEventListener('click', () => z(1.2)); q('#vOut').addEventListener('click', () => z(1 / 1.2));
+  q('#vSpin').addEventListener('click', () => setSpin(!spin));
+  document.querySelectorAll('.vm').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.vm').forEach(x => x.setAttribute('aria-pressed', x === b)); count = 0; started = true; load(b.dataset.m);
+  }));
+  requestAnimationFrame(render);
 })();
 </script>
 </body>

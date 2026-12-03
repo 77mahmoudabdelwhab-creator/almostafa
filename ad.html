@@ -3,240 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إعلان المصطفى القصير</title>
+<title>إعلان المصطفى للحلول الصناعية</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a 9:16 story-format ad stage centred on a dark page, controls underneath */
-:root{--ink:#0e1a2b;--navy:#16263d;--gold:#e0a106;--paper:#fbfcfd;--mut:#9fb0c4;--line:#2a3c55;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:#e8eef5;font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;line-height:1.7;min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:18px;padding:20px 16px 40px}
+body{margin:0;background:radial-gradient(700px 500px at 50% 0,#17304f,#081220 70%) #081220;color:#e8eef5;font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;line-height:1.7;min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px 16px 40px}
 h1{font:800 20px Cairo,sans-serif;margin:0;text-align:center}
-.stage{width:min(360px,100%,calc((100vh - 220px) * 9 / 16));min-width:220px;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px -20px #000;background:#0b1626}
-canvas{display:block;width:100%;height:100%}
-.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-button{font:600 15px 'IBM Plex Sans Arabic',sans-serif;min-height:44px;padding:0 20px;border-radius:8px;border:2px solid var(--gold);background:transparent;color:#fff;cursor:pointer}
-button.p{background:var(--gold);color:#1a1200}
-button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.box{width:min(560px,100%);background:var(--navy);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.box h2{font:800 16px Cairo,sans-serif;margin:0 0 6px;color:var(--gold)}
-.box p{margin:0;white-space:pre-line;font-size:15px;color:#dbe5f0}
-.tip{font-size:13px;color:var(--mut);text-align:center;max-width:560px}
-#st{min-height:1.4em;font-size:13px;color:var(--gold)}
+.stage{width:min(380px,100%);aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:1px solid rgba(255,214,102,.45);box-shadow:0 30px 60px -24px #000}
+canvas{display:block;width:100%;height:100%;cursor:pointer}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button,.link{font:600 14px 'IBM Plex Sans Arabic',sans-serif;min-height:42px;padding:0 18px;border-radius:99px;border:2px solid #e0a106;background:transparent;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.p{background:#e0a106;color:#1a1200}
+button:disabled{opacity:.6;cursor:wait}
+.box{width:min(560px,100%);background:#16263d;border:1px solid #2a3c55;border-radius:16px;padding:16px 18px}
+.box h2{font:800 16px Cairo,sans-serif;margin:0 0 6px;color:#e0a106}
+.box p{margin:0;white-space:pre-line;font-size:15px}
+#st{min-height:1.4em;font-size:13px;color:#ffd666;text-align:center}
+body.embed{padding:0;gap:10px;min-height:0;background:transparent;overflow:hidden}
+body.embed h1,body.embed .box,body.embed .link{display:none}
 </style>
 </head>
 <body>
-<h1>إعلان قصير · 35 ثانية</h1>
-<div class="stage"><canvas id="cv" width="540" height="960" role="img" aria-label="إعلان متحرك لماكينة تعبئة الأرز من المصطفى للحلول الصناعية"></canvas></div>
+<h1>إعلان قصير · 30 ثانية</h1>
+<div class="stage"><canvas id="cv" width="540" height="960" role="img" aria-label="إعلان متحرك لتصاميم ماكينات التعبئة من المصطفى للحلول الصناعية"></canvas></div>
 <div class="bar">
   <button class="p" id="play">إيقاف مؤقت</button>
   <button id="restart">من البداية</button>
+  <button id="sound">تشغيل الصوت</button>
+  <button id="save">حفظ كفيديو</button>
+  <a class="link" href="index.html">الموقع</a>
 </div>
+<div id="st" aria-live="polite"></div>
 <div class="box">
   <h2>نص البوست المرافق</h2>
-  <p id="cap">لسه بتعبّي الأرز بإيدك؟ 🍚
-ماكينات تعبئة أرز ومواد غذائية (حبوب · بودرة · سوائل) أوتوماتيك ونصف أوتوماتيك من المصطفى للحلول الصناعية وتصميم الماكينات.
-وزن دقيق · لحام تلقائي · تركيب وتدريب.
+  <p id="cap">لسه بتعبّي بإيدك؟ 🍚
+شوف تصميم ماكينتك وهي بتتحرك قبل ما تتصنع.
+تعبئة أرز وحبوب وسوائل من المصطفى للحلول الصناعية وتصميم الماكينات.
 بشمهندس محمود محمد عبدالوهاب
-واتساب: <bdi dir="ltr">010 1702 6743</bdi></p>
-  <div style="margin-top:10px"><button id="copy" style="min-height:38px;font-size:14px">نسخ النص</button> <span id="st"></span></div>
+واتساب: <bdi dir="ltr">010 1702 6743</bdi>
+https://77mahmoudabdelwhab-creator.github.io/almostafa/</p>
+  <button id="copy" style="margin-top:10px">نسخ النص</button>
 </div>
-<p class="tip">لتحويله إلى فيديو: افتح هذه الصفحة على تليفونك، شغّل تسجيل الشاشة، واتركه يدور دورة واحدة (35 ثانية)، ثم انشره على فيسبوك أو إنستجرام أو واتساب. الأرقام في الإعلان توضيحية.</p>
 
 <script>
-const PHONE='010 1702 6743';
-const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
-const W=540,H=960,NX=270,BELT=700,BH=130,BW=100,SP=200,T=2.4,LOOP=35;
+const $=id=>document.getElementById(id);
+if(new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed');
+const cv=$('cv'), ctx=cv.getContext('2d'), W=540, H=960, LOOP=30;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
-const fade=(t,a,b,f=.4)=>clamp((t-a)/f)*clamp((b-t)/f);
-const sc=(t,s,e)=>clamp((t-s)/.4)*clamp((e+.4-t)/.4);   // scene opacity with a short crossfade
-let t=0, playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, last=0;
-
-function text(s,x,y,font,color,alpha=1,align='center'){
-  if(alpha<=0.01) return;
-  ctx.save(); ctx.globalAlpha*=alpha; ctx.font=font; ctx.fillStyle=color; ctx.textAlign=align; ctx.fillText(s,x,y); ctx.restore();
-}
-const RICE={c1:'#fbe9b4',c2:'#e8c869',hop:'#f0c24a',pt:'#f6d36a',label:'أرز 1 كجم',auger:false,ny:486,plabel:'BAGS'};
-const POWDER={c1:'#fffdf6',c2:'#ebe3d0',hop:'#f3ead4',pt:'#fffaf0',label:'دقيق · توابل',auger:true,ny:510,plabel:'BAGS'};
-
-function bag(x,fill,sealed,o){
-  const top=BELT-BH;
-  if(sealed){
-    const g=ctx.createLinearGradient(x-BW/2,0,x+BW/2,0); g.addColorStop(0,'#efe6cf'); g.addColorStop(.5,'#fbf6e8'); g.addColorStop(1,'#e2d7ba');
-    ctx.fillStyle=g; ctx.strokeStyle='#bfb18a'; ctx.lineWidth=2; ctx.fillRect(x-BW/2,top,BW,BH); ctx.strokeRect(x-BW/2,top,BW,BH);
-    ctx.fillStyle='#16263d'; ctx.fillRect(x-BW/2+10,top+38,BW-20,50);
-    text('المصطفى',x,top+62,'900 18px Cairo,sans-serif','#e0a106');
-    text(o.label,x,top+80,'600 12px Cairo,sans-serif','#fff');
-    ctx.strokeStyle='#bfb18a'; ctx.beginPath(); for(let i=0;i<=8;i++) ctx.lineTo(x-BW/2+i*(BW/8),top+(i%2?10:3)); ctx.stroke();
-  } else {
-    ctx.fillStyle='rgba(255,255,255,.10)'; ctx.strokeStyle='#c9d4e0'; ctx.lineWidth=2; ctx.fillRect(x-BW/2,top,BW,BH);
-    if(fill>0){
-      const h=BH*.88*fill; ctx.save(); ctx.beginPath(); ctx.rect(x-BW/2,top,BW,BH); ctx.clip();
-      const g=ctx.createLinearGradient(0,BELT-h,0,BELT); g.addColorStop(0,o.c1); g.addColorStop(1,o.c2); ctx.fillStyle=g; ctx.fillRect(x-BW/2,BELT-h,BW,h);
-      ctx.fillStyle='rgba(255,255,255,.35)'; for(let i=0;i<16;i++) ctx.fillRect(x-BW/2+((i*41)%BW),BELT-((i*29)%Math.max(h,1)),4,2);
-      ctx.restore();
-    }
-    ctx.strokeRect(x-BW/2,top,BW,BH);
-  }
-}
-function posts(){
-  ctx.fillStyle='#8fa0b0'; ctx.fillRect(NX-124,360,16,340); ctx.fillRect(NX+108,360,16,340);
-  ctx.fillStyle='#b4c2ce'; ctx.fillRect(NX-124,360,6,340); ctx.fillRect(NX+108,360,6,340);
-}
-function belt(shift){
-  ctx.fillStyle='#262d38'; ctx.fillRect(0,BELT,W,22);
-  const off=shift%36; ctx.fillStyle='#3d4757'; for(let x=-36+off;x<W;x+=36) ctx.fillRect(x,BELT+3,18,16);
-  ctx.fillStyle='#8fa0b0'; for(const lx of [60,230,400,470]) ctx.fillRect(lx,BELT+22,12,70);
-}
-function head(mt,filling,fl,o,pval){
-  if(o.auger){
-    ctx.save(); ctx.beginPath(); ctx.rect(NX-26,440,52,70); ctx.clip();
-    ctx.fillStyle='#c9d5df'; ctx.fillRect(NX-26,440,52,70);
-    ctx.strokeStyle='#6d7f91'; ctx.lineWidth=3; for(let i=0;i<8;i++){ const y=430+((i*10+mt*(filling?70:0))%70); ctx.beginPath(); ctx.moveTo(NX-26,y); ctx.lineTo(NX+26,y+12); ctx.stroke(); }
-    ctx.restore(); ctx.strokeStyle='#6d7f91'; ctx.lineWidth=2; ctx.strokeRect(NX-26,440,52,70);
-    ctx.fillStyle='#2aa39b'; ctx.fillRect(NX-18,508,36,14);
-  } else {
-    ctx.fillStyle='#8fa0b0'; ctx.beginPath(); ctx.moveTo(NX-56,440); ctx.lineTo(NX+56,440); ctx.lineTo(NX+20,478); ctx.lineTo(NX-20,478); ctx.closePath(); ctx.fill();
-    ctx.fillStyle='#2aa39b'; ctx.fillRect(NX-20,476,40,20);
-  }
-  const bgd=ctx.createLinearGradient(NX-100,0,NX+100,0); bgd.addColorStop(0,'#c9d5df'); bgd.addColorStop(.5,'#eef3f7'); bgd.addColorStop(1,'#a9b8c5');
-  ctx.fillStyle=bgd; ctx.fillRect(NX-100,360,200,80); ctx.strokeStyle='#6d7f91'; ctx.lineWidth=2; ctx.strokeRect(NX-100,360,200,80);
-  ctx.save(); ctx.beginPath(); ctx.moveTo(NX-130,290); ctx.lineTo(NX+130,290); ctx.lineTo(NX+60,360); ctx.lineTo(NX-60,360); ctx.closePath(); ctx.fillStyle=bgd; ctx.fill(); ctx.clip();
-  const lvl=308+(filling?fl*14:0)+Math.sin(mt*3)*2; ctx.fillStyle=o.hop; ctx.fillRect(NX-140,lvl,280,90);
-  ctx.fillStyle='rgba(255,255,255,.4)'; for(let i=0;i<22;i++) ctx.fillRect(NX-110+((i*53)%220),lvl+((i*17)%40),4,2);
-  ctx.restore();
-  ctx.strokeStyle='#6d7f91'; ctx.beginPath(); ctx.moveTo(NX-130,290); ctx.lineTo(NX+130,290); ctx.lineTo(NX+60,360); ctx.lineTo(NX-60,360); ctx.closePath(); ctx.stroke();
-  ctx.fillStyle='#0e1a2b'; ctx.fillRect(NX-84,372,104,56);
-  ctx.textAlign='left'; ctx.font='500 11px monospace'; ctx.fillStyle='#2aa39b'; ctx.fillText(o.plabel,NX-76,388);
-  ctx.font='500 22px monospace'; ctx.fillStyle='#f6d36a'; ctx.fillText(pval,NX-76,418);
-  ctx.fillStyle=Math.floor(mt*2)%2?'#3ddc84':'#1d6f43'; ctx.beginPath(); ctx.arc(NX+60,386,7,0,6.283); ctx.fill();
-}
-function stream(mt,o,topY){
-  ctx.fillStyle='rgba(240,194,74,.45)'; ctx.fillStyle=o.pt; ctx.globalAlpha*=.5; ctx.fillRect(NX-4,o.ny,8,Math.max(topY-o.ny,0)); ctx.globalAlpha/=.5;
-  for(let i=0;i<24;i++){ const ph=(mt*5+i*.137)%1; const y=o.ny+ph*(topY-o.ny); const x=NX+Math.sin(i*12.9+mt*9)*9*(.4+ph); ctx.beginPath(); ctx.arc(x,y,3,0,6.283); ctx.fill(); }
-}
-function lineScene(mt,o,run){
-  const c=Math.floor(mt/T), p=(mt%T)/T, e=ease(clamp(p/.35));
-  const filling=run&&p>.4&&p<.95, fl=filling?clamp((p-.4)/.55):(run&&p>=.95?1:0);
-  posts(); belt((c+e)*SP);
-  for(let s=-2;s<=3;s++){ const x=NX+(s-1+e)*SP; if(x<-80||x>W+80) continue; if(s>=1) bag(x,1,true,o); else if(s===0) bag(x,fl,false,o); else bag(x,0,false,o); }
-  if(filling) stream(mt,o,BELT-BH*.88*fl);
-  head(mt,filling,fl,o,String(120+c).padStart(5,'0'));
-}
-function semiScene(lt){
-  const T2=4, p=(lt%T2)/T2, fl=clamp((p-.2)/.55), filling=p>.2&&p<.75;
-  posts();
-  ctx.fillStyle='#262d38'; ctx.fillRect(NX-160,BELT,320,22); ctx.fillStyle='#8fa0b0'; ctx.fillRect(NX-150,BELT+22,14,70); ctx.fillRect(NX+136,BELT+22,14,70);
-  ctx.fillStyle='#4a5566'; ctx.fillRect(NX-96,BELT-14,192,14);
-  ctx.fillStyle='#0b1626'; ctx.fillRect(NX-80,BELT+32,160,50); ctx.strokeStyle='#2aa39b'; ctx.lineWidth=2; ctx.strokeRect(NX-80,BELT+32,160,50);
-  text((fl).toFixed(2)+' KG',NX,BELT+68,'500 30px monospace','#3ddc84');
-  const a=clamp(p/.12)*clamp((1-p)/.12);
-  ctx.save(); ctx.globalAlpha*=a; ctx.translate(0,-14); bag(NX,fl,p>.8,RICE); ctx.restore();
-  if(filling) stream(lt,RICE,BELT-14-BH*.88*fl);
-  head(lt,filling,fl,Object.assign({},RICE,{plabel:'KG'}),(fl).toFixed(2));
-  text('يضع العامل الكيس ✋',NX,BELT-170,'700 20px Cairo,sans-serif','#9fb0c4',a);
-}
-function bottle(x,lvl){
-  ctx.fillStyle='rgba(255,255,255,.10)'; ctx.strokeStyle='#c9d4e0'; ctx.lineWidth=2;
-  ctx.fillRect(x-27,BELT-120,54,120); ctx.fillRect(x-11,BELT-150,22,30);
-  if(lvl>0){ const h=108*lvl; ctx.save(); ctx.beginPath(); ctx.rect(x-27,BELT-120,54,120); ctx.clip(); ctx.fillStyle='#e8b923'; ctx.fillRect(x-27,BELT-h,54,h); ctx.fillStyle='rgba(255,255,255,.35)'; ctx.fillRect(x-20,BELT-h,5,h); ctx.restore(); }
-  ctx.strokeRect(x-27,BELT-120,54,120); ctx.strokeRect(x-11,BELT-150,22,30);
-  if(lvl>=1){ ctx.fillStyle='#e0a106'; ctx.fillRect(x-13,BELT-158,26,10); ctx.fillStyle='#16263d'; ctx.fillRect(x-27,BELT-90,54,38); text('زيت',x,BELT-64,'800 15px Cairo,sans-serif','#fff'); }
-}
-function liquidScene(lt){
-  const c=Math.floor(lt/T), p=(lt%T)/T, e=ease(clamp(p/.3));
-  belt((c+e)*270);
-  // tank
-  const g=ctx.createLinearGradient(NX-120,0,NX+120,0); g.addColorStop(0,'#c9d5df'); g.addColorStop(.5,'#eef3f7'); g.addColorStop(1,'#a9b8c5');
-  ctx.fillStyle=g; ctx.fillRect(NX-120,280,240,160); ctx.strokeStyle='#6d7f91'; ctx.lineWidth=2; ctx.strokeRect(NX-120,280,240,160);
-  ctx.save(); ctx.beginPath(); ctx.rect(NX-112,330,224,102); ctx.clip();
-  const y0=340+Math.sin(lt*3)*2; ctx.fillStyle='#e8b923'; ctx.fillRect(NX-120,y0,240,110); ctx.fillStyle='rgba(255,255,255,.3)'; ctx.fillRect(NX-96,y0,12,110);
-  ctx.restore();
-  text('خزان ستانلس 304',NX,312,'700 18px Cairo,sans-serif','#16263d');
-  ctx.fillStyle='#8fa0b0'; ctx.fillRect(NX-110,440,220,16);
-  for(const dx of [-80,0,80]){ ctx.fillStyle='#2aa39b'; ctx.fillRect(NX+dx-7,456,14,36); }
-  const filling=p>=.35&&p<.9, fp=filling?clamp((p-.35)/.55):(p>=.9?1:0);
-  const draw=(off,lvl)=>{ for(const dx of [-80,0,80]) bottle(NX+dx+off,lvl); };
-  if(p<.3) draw(e*270,1);
-  draw(p<.3?(e-1)*270:0, p<.3?0:fp);
-  if(filling){ ctx.strokeStyle='#e8b923'; ctx.lineWidth=5; for(const dx of [-80,0,80]){ ctx.beginPath(); ctx.moveTo(NX+dx,492); ctx.lineTo(NX+dx,BELT-108*fp); ctx.stroke(); } }
-}
-
+const out=x=>1-Math.pow(1-clamp(x),3);
 const sims=[{src:'sim-rice.jpg',w:279,h:420,n:81},{src:'sim-filling.jpg',w:323,h:420,n:75}];
 sims.forEach(s=>{ s.img=new Image(); s.img.onload=()=>draw(); s.img.src=s.src; });
-function modelScene(s,lt){
-  if(!s.img.complete||!s.img.naturalWidth) return;
-  ctx.fillStyle='#dfe2e6'; ctx.fillRect(30,262,480,514);
-  const k=Math.min(464/s.w,498/s.h), dw=s.w*k, dh=s.h*k, i=Math.floor(Math.max(lt,0)*20)%s.n;
-  ctx.drawImage(s.img,(i%8)*s.w,Math.floor(i/8)*s.h,s.w,s.h,W/2-dw/2,270,dw,dh);
-  ctx.fillStyle='#e0a106'; ctx.fillRect(30,776,480,6);
-  text('نموذج تصميمي توضيحي · SolidWorks',W/2,814,'700 18px Cairo,sans-serif','#9fb0c4');
+let t=0, playing=true, last=0;
+
+function text(s,x,y,size,color,weight=900,alpha=1){
+  if(alpha<=.01) return;
+  ctx.save(); ctx.globalAlpha*=alpha; ctx.direction='rtl'; ctx.textAlign='center'; ctx.font=weight+' '+size+'px Cairo,sans-serif'; ctx.fillStyle=color; ctx.fillText(s,x,y); ctx.restore();
 }
-function draw(){
-  const bg=ctx.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#16263d'); bg.addColorStop(1,'#0a1422'); ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle='rgba(120,150,190,.09)'; ctx.lineWidth=1; for(let x=0;x<=W;x+=45){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
-  ctx.fillStyle='rgba(224,161,6,.9)'; ctx.fillRect(0,0,W,8);
-  ctx.fillStyle='#0a1422'; ctx.fillRect(0,BELT+92,W,H);
-
-  const S=[[-1,9,'rice'],[9,13,'semi'],[13,17,'liquid'],[17,21,'powder']];
-  ctx.save(); ctx.globalAlpha=clamp((9.4-t)/.4); if(ctx.globalAlpha>0) lineScene(t<3.5?0:t-3.5,RICE,t>=3.5); ctx.restore();
-  ctx.save(); ctx.globalAlpha=sc(t,9,13); if(ctx.globalAlpha>0) semiScene(t-9); ctx.restore();
-  ctx.save(); ctx.globalAlpha=sc(t,13,17); if(ctx.globalAlpha>0) liquidScene(t-13); ctx.restore();
-  ctx.save(); ctx.globalAlpha=sc(t,17,21); if(ctx.globalAlpha>0) lineScene(t-17,POWDER,true); ctx.restore();
-
-  ctx.save(); ctx.globalAlpha=sc(t,21,25); if(ctx.globalAlpha>0) modelScene(sims[0],t-21); ctx.restore();
-  ctx.save(); ctx.globalAlpha=sc(t,25,29); if(ctx.globalAlpha>0) modelScene(sims[1],t-25); ctx.restore();
-  if(t<3.5){ ctx.fillStyle='rgba(10,20,34,'+(.45*fade(t,0,3.5,.5))+')'; ctx.fillRect(0,0,W,H); }
-
-  const two=(a,b,l1,l2,s1=46,s2=62)=>{ const al=fade(t,a,b,.45); text(l1,W/2,150,'900 '+s1+'px Cairo,sans-serif','#fff',al); text(l2,W/2,215,'900 '+s2+'px Cairo,sans-serif','#e0a106',al); };
-  two(0,3.5,'لسه بتعبّي الأرز','بإيدك؟',54,70);
-  two(3.5,9,'ماكينة تعبئة أرز','أوتوماتيك');
-  two(9,13,'ماكينة تعبئة','نصف أوتوماتيك');
-  two(13,17,'تعبئة زيوت','وسوائل غذائية');
-  two(17,21,'تعبئة دقيق','وتوابل وبودرة');
-  two(21,25,'تصميم SolidWorks','ماكينة الأرز',40,56);
-  two(25,29,'تصميم SolidWorks','خط تعبئة السوائل',40,50);
-  const ben=fade(t,29,35.6,.4);
-  text('✓ أوتوماتيك ونصف أوتوماتيك',W/2,140,'800 30px Cairo,sans-serif','#fff',ben);
-  text('✓ أرز · حبوب · بودرة · سوائل',W/2,196,'800 30px Cairo,sans-serif','#fff',ben);
-  text('✓ تصميم SolidWorks وتركيب وتدريب',W/2,252,'800 28px Cairo,sans-serif','#fff',ben);
-
-  const ctaA = t>=31.5? clamp((t-31.5)/.5):0;
-  if(ctaA>0){
-    ctx.save(); ctx.globalAlpha=ctaA;
-    const pg=ctx.createLinearGradient(0,770,0,H); pg.addColorStop(0,'rgba(14,26,43,0)'); pg.addColorStop(.18,'rgba(14,26,43,.96)'); pg.addColorStop(1,'#0e1a2b'); ctx.fillStyle=pg; ctx.fillRect(0,770,W,H-770);
-    ctx.fillStyle='#e0a106'; ctx.fillRect(70,872,400,54); ctx.restore();
-    text('اطلب عرض السعر الآن',W/2,818,'900 34px Cairo,sans-serif','#fff',ctaA);
-    text('بشمهندس محمود محمد عبدالوهاب',W/2,858,'800 26px Cairo,sans-serif','#e0a106',ctaA);
-    ctx.save(); ctx.direction='ltr'; text(PHONE,W/2,912,'800 34px Cairo,sans-serif','#1a1200',ctaA); ctx.restore();
+function round(x,y,w,h,r,fill){
+  ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); ctx.fillStyle=fill; ctx.fill();
+}
+function gold(y0,y1){ const g=ctx.createLinearGradient(0,y0,0,y1); g.addColorStop(0,'#ffe08a'); g.addColorStop(1,'#d99500'); return g; }
+function background(){
+  const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#142a49'); g.addColorStop(1,'#060d18'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  const r=ctx.createRadialGradient(W/2,420,20,W/2,420,430); r.addColorStop(0,'rgba(224,161,6,.22)'); r.addColorStop(1,'rgba(224,161,6,0)'); ctx.fillStyle=r; ctx.fillRect(0,0,W,H);
+  for(let i=0;i<46;i++){
+    const y=((i*97+t*(40+i%5*18))%(H+40))-20, x=(i*131)%W+Math.sin(t+i)*8;
+    ctx.save(); ctx.translate(x,y); ctx.rotate(i+t*.7); ctx.fillStyle='rgba(255,232,170,'+(.12+(i%4)*.05)+')';
+    ctx.beginPath(); ctx.ellipse(0,0,7,2.6,0,0,6.283); ctx.fill(); ctx.restore();
   }
-  // name watermark + brand strip on every scene
-  text('بشمهندس محمود محمد عبدالوهاب',W-20,44,'800 17px Cairo,sans-serif','#e0a106',.95,'right');
-  ctx.fillStyle='#0e1a2b'; ctx.fillRect(0,H-26,W,26);
-  text('المصطفى للحلول الصناعية وتصميم الماكينات',W/2,H-8,'700 14px Cairo,sans-serif','#9fb0c4',1);
-  ctx.fillStyle='rgba(255,255,255,.18)'; ctx.fillRect(0,8,W,4); ctx.fillStyle='#fff'; ctx.fillRect(0,8,W*t/LOOP,4);
+}
+function machine(s,lt,title,sub,tags){
+  const a=out(lt/.6);
+  text(title,W/2,128-24*(1-a),46,'#fff',900,a);
+  text(sub,W/2,184,30,'#ffd666',800,out((lt-.2)/.6));
+  const k=.9+.1*a, h=510*k, w=h*s.w/s.h, x=W/2-w/2, y=216+(510-h)/2;
+  ctx.save(); ctx.globalAlpha*=a;
+  ctx.shadowColor='rgba(0,0,0,.55)'; ctx.shadowBlur=34; ctx.shadowOffsetY=18; round(x-10,y-10,w+20,h+20,24,'#dfe2e6'); ctx.shadowColor='transparent';
+  if(s.img.complete&&s.img.naturalWidth){ const i=Math.floor(lt*12)%s.n; ctx.drawImage(s.img,(i%8)*s.w,Math.floor(i/8)*s.h,s.w,s.h,x,y,w,h); }
+  else text('جاري التحميل...',W/2,480,24,'#16263d',800);
+  ctx.restore();
+  tags.forEach((tag,i)=>{
+    const p=out((lt-1.1-i*1.1)/.5), ty=766+i*50, dx=(1-p)*80;
+    ctx.save(); ctx.globalAlpha*=p; round(70+dx,ty,400,42,21,'rgba(255,255,255,.10)'); ctx.fillStyle='#e0a106'; ctx.beginPath(); ctx.arc(446+dx,ty+21,7,0,6.283); ctx.fill(); ctx.restore();
+    text(tag,262+dx,ty+28,20,'#fff',800,p);
+  });
+}
+const scenes=[
+  [0,4,lt=>{
+    const a=out(lt/.7), b=out((lt-.9)/.7);
+    text('لسه بتعبّي',W/2,380+50*(1-a),72,'#fff',900,a);
+    ctx.save(); ctx.globalAlpha*=b; ctx.translate(W/2,490); ctx.scale(.7+.3*b,.7+.3*b); text('بإيدك؟',0,0,104,gold(-90,10)); ctx.restore();
+    text('وقت ضايع · وزن مش مظبوط · عمالة أكتر',W/2,600,24,'#b9c8dc',800,out((lt-2)/.6));
+  }],
+  [4,11.5,lt=>machine(sims[0],lt,'ماكينة تعبئة الأرز','تصميم على SolidWorks',['قمع تخزين ووزن','تعبئة الكيس ولحامه','سير نقل ولوحة تحكم'])],
+  [11.5,19,lt=>machine(sims[1],lt,'خط تعبئة السوائل','4 فونيات في المرة',['خزان تغذية','تعبئة 4 زجاجات معاً','سير نقل ولوحة تحكم'])],
+  [19,24.5,lt=>{
+    text('ليه المصطفى؟',W/2,150,52,'#fff',900,out(lt/.5));
+    [['شوف ماكينتك قبل التصنيع','مجسم ثلاثي الأبعاد ومحاكاة حركة'],['تصميم على مقاسك','حسب المنتج والعبوة والمكان'],['رسومات واضحة','تراجعها وتعتمدها'],['تركيب وتدريب','لفريقك على التشغيل والصيانة']].forEach((c,i)=>{
+      const p=out((lt-.4-i*.55)/.55), y=220+i*150, dx=(i%2?-1:1)*(1-p)*260;
+      ctx.save(); ctx.globalAlpha*=p; round(40+dx,y,460,126,20,'rgba(255,255,255,.09)'); round(484+dx,y+22,8,82,4,'#e0a106'); ctx.restore();
+      text(c[0],W/2+dx,y+56,29,'#ffd666',900,p);
+      text(c[1],W/2+dx,y+96,19,'#d5e0ee',600,p);
+    });
+  }],
+  [24.5,31,lt=>{
+    const a=out(lt/.6), pulse=1+Math.sin(lt*6)*.025;
+    text('ابدأ مشروعك',W/2,250,66,'#fff',900,a);
+    text('النهارده',W/2,345,80,gold(270,360),900,a);
+    text('المصطفى للحلول الصناعية',W/2,440,32,'#fff',900,out((lt-.4)/.5));
+    text('بشمهندس محمود محمد عبدالوهاب',W/2,490,26,'#ffd666',800,out((lt-.6)/.5));
+    ctx.save(); ctx.globalAlpha*=out((lt-.9)/.5); ctx.translate(W/2,610); ctx.scale(pulse,pulse); round(-215,-55,430,110,55,'#1fae54'); ctx.direction='ltr'; ctx.textAlign='center'; ctx.fillStyle='#fff'; ctx.font='900 40px Cairo,sans-serif'; ctx.fillText('010 1702 6743',0,14); ctx.restore();
+    text('كلمنا على واتساب',W/2,720,28,'#fff',800,out((lt-1.2)/.5));
+    text('استفسارك يوصلنا في رسالة واحدة',W/2,765,20,'#b9c8dc',600,out((lt-1.4)/.5));
+  }]
+];
+function draw(){
+  background();
+  for(const [s,e,fn] of scenes){
+    if(t<s||t>=e) continue;
+    ctx.save(); ctx.globalAlpha=clamp((t-s)/.25)*(e>LOOP?1:clamp((e-t)/.3)); fn(t-s); ctx.restore();
+  }
+  if(t<24.5) text('المصطفى · بشمهندس محمود محمد عبدالوهاب',W/2,44,17,'#ffd666',800,.95);
+  text('نماذج تصميمية توضيحية',W/2,938,15,'#8fa4bf',600);
+  ctx.fillStyle='rgba(255,255,255,.18)'; ctx.fillRect(0,0,W,7); ctx.fillStyle='#e0a106'; ctx.fillRect(0,0,W*t/LOOP,7);
 }
 
+/* a small generated music loop, so there is no copyrighted track */
+let ac=null, master=null, audioOut=null, soundOn=false, beat=-1;
+function audioStart(){
+  if(ac) return;
+  ac=new (window.AudioContext||window.webkitAudioContext)(); master=ac.createGain(); master.gain.value=.16; master.connect(ac.destination);
+  audioOut=ac.createMediaStreamDestination(); master.connect(audioOut);
+}
+function note(f,dur,vol,type){
+  const o=ac.createOscillator(), g=ac.createGain(); o.type=type; o.frequency.value=f;
+  g.gain.setValueAtTime(vol,ac.currentTime); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur);
+  o.connect(g); g.connect(master); o.start(); o.stop(ac.currentTime+dur);
+}
+function music(){
+  if(!soundOn||!ac) return;
+  const b=Math.floor(t*4); if(b===beat) return; beat=b;
+  const roots=[220,174.6,261.6,196], root=roots[Math.floor(b/8)%4], arp=[1,1.5,2,2.5,3,2.5,2,1.5];
+  note(root*arp[b%8],.28,.35,'triangle');
+  if(b%4===0) note(root/2,.8,.7,'sine');
+}
+
+let recorder=null;
 function frame(ts){
   if(!last) last=ts; const dt=Math.min((ts-last)/1000,.1); last=ts;
-  if(playing){ t=(t+dt)%LOOP; draw(); }
+  if(playing){
+    t+=dt;
+    if(t>=LOOP){ if(recorder&&recorder.state==='recording') recorder.stop(); t=0; }
+    music(); draw();
+  }
   requestAnimationFrame(frame);
 }
-const pb=document.getElementById('play');
-pb.addEventListener('click',()=>{ playing=!playing; pb.textContent=playing?'إيقاف مؤقت':'تشغيل'; });
-document.getElementById('restart').addEventListener('click',()=>{ t=0; draw(); if(!playing){ playing=true; pb.textContent='إيقاف مؤقت'; } });
-document.getElementById('copy').addEventListener('click',async()=>{
-  const el=document.getElementById('cap'), st=document.getElementById('st');
-  try{ await navigator.clipboard.writeText(el.textContent); st.textContent='تم النسخ'; }
-  catch(e){ const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r); st.textContent='النص محدد، اضغط نسخ من تليفونك'; }
-  setTimeout(()=>st.textContent='',4000);
-});
-pb.textContent=playing?'إيقاف مؤقت':'تشغيل';
-t=33; draw();
-if(document.fonts&&document.fonts.load){ Promise.all([document.fonts.load('900 40px Cairo'),document.fonts.load('800 30px Cairo')]).then(()=>draw()).catch(()=>{}); }
-requestAnimationFrame(frame);</script>
+function setPlaying(v){ playing=v; $('play').textContent=v?'إيقاف مؤقت':'تشغيل'; }
+$('play').onclick=()=>setPlaying(!playing);
+cv.onclick=()=>setPlaying(!playing);
+$('restart').onclick=()=>{ t=0; setPlaying(true); };
+$('sound').onclick=()=>{ audioStart(); ac.resume(); soundOn=!soundOn; $('sound').textContent=soundOn?'إيقاف الصوت':'تشغيل الصوت'; };
+$('save').onclick=()=>{
+  if(!cv.captureStream||!window.MediaRecorder){ $('st').textContent='المتصفح ده مش بيدعم الحفظ، استخدم تسجيل الشاشة.'; return; }
+  const stream=cv.captureStream(30);
+  if(soundOn) audioOut.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
+  const type=['video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+  const chunks=[]; recorder=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:5000000});
+  recorder.ondataavailable=e=>chunks.push(e.data);
+  recorder.onstop=()=>{
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(chunks,{type})); a.download='almostafa-ad.'+(type.indexOf('mp4')>=0?'mp4':'webm');
+    document.body.appendChild(a); a.click(); a.remove(); $('save').disabled=false; $('st').textContent='اتحفظ الفيديو في التنزيلات';
+  };
+  t=0; setPlaying(true); recorder.start(); $('save').disabled=true; $('st').textContent='جاري التسجيل 30 ثانية، سيب الصفحة مفتوحة...';
+};
+$('copy').onclick=async()=>{
+  try{ await navigator.clipboard.writeText($('cap').textContent); $('st').textContent='تم نسخ النص'; }
+  catch(e){ $('st').textContent='حدد النص وانسخه يدوياً'; }
+};
+if(document.fonts&&document.fonts.load) Promise.all([document.fonts.load('900 40px Cairo','ا'),document.fonts.load('800 30px Cairo','ا')]).then(draw).catch(()=>{});
+draw(); requestAnimationFrame(frame);
+</script>
 </body>
 </html>
-
-
-
