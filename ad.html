@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إعلان المصطفى للحلول الصناعية</title>
+<title>إعلان شركة المصطفى للحلول الصناعية</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -25,7 +25,7 @@ body.embed h1,body.embed .box,body.embed .link{display:none}
 </head>
 <body>
 <h1>إعلان قصير · 30 ثانية</h1>
-<div class="stage"><canvas id="cv" width="540" height="960" role="img" aria-label="إعلان متحرك لتصاميم ماكينات التعبئة من المصطفى للحلول الصناعية"></canvas></div>
+<div class="stage"><canvas id="cv" width="540" height="960" role="img" aria-label="إعلان متحرك لتصاميم ماكينات التعبئة من شركة المصطفى للحلول الصناعية"></canvas></div>
 <div class="bar">
   <button class="p" id="play">إيقاف مؤقت</button>
   <button id="restart">من البداية</button>
@@ -38,7 +38,7 @@ body.embed h1,body.embed .box,body.embed .link{display:none}
   <h2>نص البوست المرافق</h2>
   <p id="cap">لسه بتعبّي بإيدك؟ 🍚
 شوف تصميم ماكينتك وهي بتتحرك قبل ما تتصنع.
-تعبئة أرز وحبوب وسوائل من المصطفى للحلول الصناعية وتصميم الماكينات.
+تعبئة أرز وحبوب وسوائل من شركة المصطفى للحلول الصناعية وتصميم الماكينات.
 بشمهندس محمود محمد عبدالوهاب
 واتساب: <bdi dir="ltr">010 1702 6743</bdi>
 https://77mahmoudabdelwhab-creator.github.io/almostafa/</p>
@@ -98,7 +98,7 @@ const scenes=[
   [4,11.5,lt=>machine(sims[0],lt,'ماكينة تعبئة الأرز','تصميم على SolidWorks',['قمع تخزين ووزن','تعبئة الكيس ولحامه','سير نقل ولوحة تحكم'])],
   [11.5,19,lt=>machine(sims[1],lt,'خط تعبئة السوائل','4 فونيات في المرة',['خزان تغذية','تعبئة 4 زجاجات معاً','سير نقل ولوحة تحكم'])],
   [19,24.5,lt=>{
-    text('ليه المصطفى؟',W/2,150,52,'#fff',900,out(lt/.5));
+    text('ليه شركة المصطفى؟',W/2,150,46,'#fff',900,out(lt/.5));
     [['شوف ماكينتك قبل التصنيع','مجسم ثلاثي الأبعاد ومحاكاة حركة'],['تصميم على مقاسك','حسب المنتج والعبوة والمكان'],['رسومات واضحة','تراجعها وتعتمدها'],['تركيب وتدريب','لفريقك على التشغيل والصيانة']].forEach((c,i)=>{
       const p=out((lt-.4-i*.55)/.55), y=220+i*150, dx=(i%2?-1:1)*(1-p)*260;
       ctx.save(); ctx.globalAlpha*=p; round(40+dx,y,460,126,20,'rgba(255,255,255,.09)'); round(484+dx,y+22,8,82,4,'#e0a106'); ctx.restore();
@@ -110,7 +110,7 @@ const scenes=[
     const a=out(lt/.6), pulse=1+Math.sin(lt*6)*.025;
     text('ابدأ مشروعك',W/2,250,66,'#fff',900,a);
     text('النهارده',W/2,345,80,gold(270,360),900,a);
-    text('المصطفى للحلول الصناعية',W/2,440,32,'#fff',900,out((lt-.4)/.5));
+    text('شركة المصطفى للحلول الصناعية',W/2,440,32,'#fff',900,out((lt-.4)/.5));
     text('بشمهندس محمود محمد عبدالوهاب',W/2,490,26,'#ffd666',800,out((lt-.6)/.5));
     ctx.save(); ctx.globalAlpha*=out((lt-.9)/.5); ctx.translate(W/2,610); ctx.scale(pulse,pulse); round(-215,-55,430,110,55,'#1fae54'); ctx.direction='ltr'; ctx.textAlign='center'; ctx.fillStyle='#fff'; ctx.font='900 40px Cairo,sans-serif'; ctx.fillText('010 1702 6743',0,14); ctx.restore();
     text('كلمنا على واتساب',W/2,720,28,'#fff',800,out((lt-1.2)/.5));
@@ -123,7 +123,7 @@ function draw(){
     if(t<s||t>=e) continue;
     ctx.save(); ctx.globalAlpha=clamp((t-s)/.25)*(e>LOOP?1:clamp((e-t)/.3)); fn(t-s); ctx.restore();
   }
-  if(t<24.5) text('المصطفى · بشمهندس محمود محمد عبدالوهاب',W/2,44,17,'#ffd666',800,.95);
+  if(t<24.5) text('شركة المصطفى · بشمهندس محمود محمد عبدالوهاب',W/2,44,17,'#ffd666',800,.95);
   text('نماذج تصميمية توضيحية',W/2,938,15,'#8fa4bf',600);
   ctx.fillStyle='rgba(255,255,255,.18)'; ctx.fillRect(0,0,W,7); ctx.fillStyle='#e0a106'; ctx.fillRect(0,0,W*t/LOOP,7);
 }
