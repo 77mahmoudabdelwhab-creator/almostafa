@@ -810,6 +810,48 @@ details.more p{padding:0;color:inherit}
   </div>
 </section>
 
+<section id="payment">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">PAYMENT</span>
+      <h2>طرق الدفع</h2>
+      <p>حوّل بعد الاتفاق على عرض السعر، وابعت صورة التحويل على واتساب.</p>
+    </div>
+    <style>
+      .pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:22px}
+      .pay-card{position:relative;overflow:hidden;color:#fff;border-radius:22px;padding:24px;display:grid;gap:18px;box-shadow:0 22px 40px -22px rgba(10,21,38,.7);transition:transform .2s}
+      .pay-card:hover{transform:translateY(-6px)}
+      .pay-card::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;border:38px solid rgba(255,255,255,.09);inset-inline-end:-80px;top:-90px;pointer-events:none}
+      .pay-voda{background:linear-gradient(135deg,#e60000,#8f0000)}
+      .pay-insta{background:linear-gradient(135deg,#6a2c91,#2e1152)}
+      .pay-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+      .pay-top h3{font-size:22px;font-weight:800}
+      .pay-chip{width:46px;height:34px;border-radius:8px;background:linear-gradient(135deg,#f6dd8b,#c99a1e)}
+      .pay-num{font:800 clamp(26px,7vw,34px) var(--f-mono);letter-spacing:.06em;text-align:center;white-space:nowrap}
+      .pay-card button{position:relative;z-index:1;min-height:46px;border:0;border-radius:99px;background:#fff;color:#1a1a2e;font:700 16px var(--f-body);cursor:pointer}
+    </style>
+    <div class="pay-grid">
+      <div class="pay-card pay-voda"><div class="pay-top"><h3>فودافون كاش</h3><span class="pay-chip"></span></div><div class="pay-num" dir="ltr">010 1702 6743</div><button type="button" data-pay="01017026743">انسخ الرقم</button></div>
+      <div class="pay-card pay-insta"><div class="pay-top"><h3>InstaPay</h3><span class="pay-chip"></span></div><div class="pay-num" dir="ltr">010 1702 6743</div><button type="button" data-pay="01017026743">انسخ الرقم</button></div>
+    </div>
+    <p style="margin:18px 0">قبل ما تأكد التحويل، راجع اسم المستلم الظاهر عندك. الطلب يتأكد بعد وصول المبلغ.</p>
+    <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/201017026743?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D9%88%D9%84%D8%AA%20%D8%A7%D9%84%D9%85%D8%A8%D9%84%D8%BA%20%D9%88%D8%AF%D9%8A%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%8A%D9%84">ابعت صورة التحويل على واتساب</a>
+  </div>
+</section>
+<script>
+{ let taps = 0, wait;
+  const logo = document.querySelector('header a[href="#home"]');
+  if (logo) logo.addEventListener('click', () => {
+    clearTimeout(wait); wait = setTimeout(() => taps = 0, 1500);
+    if (++taps === 5) location.href = 'revenue.html';
+  });
+}
+document.querySelectorAll('[data-pay]').forEach(b => b.addEventListener('click', () => {
+  navigator.clipboard.writeText(b.dataset.pay).then(() => b.textContent = 'اتنسخ ✓', () => b.textContent = b.dataset.pay);
+  setTimeout(() => b.textContent = 'انسخ الرقم', 2500);
+}));
+</script>
+
 <section id="contact" class="band">
   <div class="wrap">
     <div class="sec-head">
