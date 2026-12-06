@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>إيرادات المصطفى</title>
+<style>
+:root{--navy:#16263d;--gold:#e0a106;--bg:#f2f4f8;--ink:#12203a;--mut:#5b6b82;--line:#dbe2ec}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 16px;border-bottom:4px solid var(--gold)}
+header div,main{max-width:820px;margin-inline:auto}
+header div{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:21px;margin:0}
+h2{font-size:19px;margin:0 0 12px}
+header a{color:#fff}
+main{padding:20px 16px 50px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.narrow{max-width:420px;margin:30px auto}
+label{display:grid;gap:4px;font-weight:600;margin-bottom:12px;min-width:0}
+input,select{font:inherit;padding:11px;border:1px solid var(--line);border-radius:10px;width:100%;background:#fff;color:inherit}
+button,.file{font:700 16px system-ui,"Segoe UI",Tahoma,sans-serif;border:0;border-radius:99px;padding:11px 22px;background:var(--gold);color:#1a1200;cursor:pointer}
+.ghost{background:#e8edf4;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--navy);color:#fff;border-radius:16px;padding:16px}
+.stat b{display:block;font-size:24px;color:var(--gold)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+#err,#note{color:#b3261e;font-weight:700;min-height:1.6em;margin:8px 0 0}
+small{color:var(--mut)}
+</style>
+</head>
+<body>
+<header><div><h1>🔒 إيرادات الشركة</h1><a href="index.html">رجوع للموقع</a></div></header>
+<main>
+<form id="gate" class="card narrow">
+<h2 id="gateTitle"></h2>
+<label>كلمة السر<input type="password" id="pw" autocomplete="current-password" required></label>
+<label id="pw2box">أعد كتابة كلمة السر<input type="password" id="pw2" autocomplete="new-password"></label>
+<button type="submit" id="gateBtn"></button>
+<p id="err" role="alert"></p>
+<small>البيانات بتتحفظ مشفرة على الجهاز ده فقط. لو نسيت كلمة السر مفيش طريقة لاسترجاعها.</small>
+<p><label class="file ghost" style="display:inline-block">استرجاع نسخة احتياطية<input type="file" id="imp" accept=".json" hidden></label></p>
+</form>
+<div id="app" hidden>
+<div class="stats" id="stats"></div>
+<form id="add" class="card">
+<h2>تسجيل إيراد</h2>
+<div class="grid">
+<label>التاريخ<input type="date" id="date" required></label>
+<label>العميل<input id="client" required></label>
+<label>البيان<input id="what"></label>
+<label>المبلغ بالجنيه<input type="number" id="amount" min="0.01" step="0.01" required></label>
+<label>طريقة الدفع<select id="method"><option>فودافون كاش</option><option>InstaPay</option><option>كاش</option><option>تحويل بنكي</option></select></label>
+</div>
+<button type="submit">إضافة</button>
+</form>
+<div class="card"><h2>السجل</h2><div class="scroll"><table><thead><tr><th>التاريخ</th><th>العميل</th><th>البيان</th><th>الطريقة</th><th>المبلغ</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<form id="calc" class="card">
+<h2>🧮 حسبة ماكينة</h2>
+<div class="grid"><label>اسم الماكينة<input id="mName" required></label><label>اسم العميل<input id="mClient"></label></div>
+<div class="scroll"><table><thead><tr><th>البند</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th></th></tr></thead><tbody id="items"></tbody></table></div>
+<p><button type="button" id="addItem" class="ghost">+ بند جديد</button></p>
+<div class="grid">
+<label>مصنعية وتشغيل<input type="number" id="labor" min="0" step="any"></label>
+<label>نقل وتركيب<input type="number" id="ship" min="0" step="any"></label>
+<label>مصاريف إدارية %<input type="number" id="over" min="0" step="any" value="10"></label>
+<label>نسبة الربح %<input type="number" id="profit" min="0" step="any" value="25"></label>
+<label>العربون %<input type="number" id="dep" min="0" max="100" step="any" value="50"></label>
+</div>
+<div class="stats" id="result" aria-live="polite"></div>
+<button type="submit">حفظ الحسبة</button>
+<h2 style="margin-top:20px">الحسبات المحفوظة</h2>
+<div class="scroll"><table><tbody id="quotes"></tbody></table></div>
+</form>
+<div class="row"><button type="button" id="exp">حفظ نسخة احتياطية</button><button type="button" id="lock" class="ghost">قفل</button></div>
+<p id="note" role="status"></p>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id), KEY='mostafa-revenue-v1';
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))), un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+let key=null,salt=null,list=[],quotes=[],timer;
+async function derive(pw,s){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function save(){const iv=crypto.getRandomValues(new Uint8Array(12));
+let packed='';const enc=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify({list,quotes}))));
+for(const x of enc)packed+=String.fromCharCode(x);
+localStorage.setItem(KEY,JSON.stringify({salt:b64(salt),iv:b64(iv),data:btoa(packed)}))}
+function gate(){const has=!!read();$('gateTitle').textContent=has?'ادخل كلمة السر':'أول مرة: اعمل كلمة سر';$('gateBtn').textContent=has?'دخول':'إنشاء';$('pw2box').hidden=has}
+$('gate').addEventListener('submit',async e=>{e.preventDefault();const pw=$('pw').value,old=read();$('err').textContent='';
+if(!old){if(pw.length<8)return $('err').textContent='كلمة السر 8 حروف على الأقل';if(pw!==$('pw2').value)return $('err').textContent='الكلمتين مش زي بعض'}
+$('gateBtn').disabled=true;
+try{salt=old?un(old.salt):crypto.getRandomValues(new Uint8Array(16));key=await derive(pw,salt);
+if(old)({list,quotes}=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(old.iv)},key,un(old.data)))));else{list=[];quotes=[];await save()}
+fill();renderQuotes();
+$('gate').reset();$('gate').hidden=true;$('app').hidden=false;$('date').value=new Date().toLocaleDateString('en-CA');render();idle()}
+catch(x){key=null;$('err').textContent=old?'كلمة السر غلط':'المتصفح ما قدرش يحفظ البيانات'}
+$('gateBtn').disabled=false});
+const money=n=>n.toLocaleString('en-EG',{maximumFractionDigits:2})+' ج';
+const sum=a=>a.reduce((t,r)=>t+r.amount,0);
+function render(){const month=new Date().toLocaleDateString('en-CA').slice(0,7);
+const stats=[['إجمالي الإيرادات',sum(list)],['الشهر ده',sum(list.filter(r=>r.date.startsWith(month)))],['فودافون كاش',sum(list.filter(r=>r.method==='فودافون كاش'))],['InstaPay',sum(list.filter(r=>r.method==='InstaPay'))]];
+$('stats').innerHTML=stats.map(s=>`<div class="stat">${s[0]}<b>${money(s[1])}</b></div>`).join('');
+$('rows').textContent='';
+if(!list.length){$('rows').innerHTML='<tr><td colspan="6">لسه مفيش إيرادات مسجلة</td></tr>';return}
+[...list].sort((a,b)=>b.date.localeCompare(a.date)).forEach(r=>{const tr=document.createElement('tr');
+[r.date,r.client,r.what,r.method,money(r.amount)].forEach(v=>tr.insertCell().textContent=v);
+const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent='حذف';
+b.onclick=async()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='تأكيد الحذف';return}list.splice(list.indexOf(r),1);await save();render()};
+tr.insertCell().append(b);$('rows').append(tr)})}
+$('add').addEventListener('submit',async e=>{e.preventDefault();list.push({date:$('date').value,client:$('client').value.trim(),what:$('what').value.trim(),amount:+$('amount').value,method:$('method').value});await save();render();$('client').value=$('what').value=$('amount').value=''});
+const FIELDS=['mName','mClient','labor','ship','over','profit','dep'];
+const BASE=['استانلس / صاج','حديد الشاسيه','موتور وجير','لوحة تحكم PLC','حساسات وميزان','نيوماتيك','خراطة ولحام'];
+function itemRow(it={n:'',q:1,p:''}){const tr=document.createElement('tr');
+[['n','text','160px'],['q','number','80px'],['p','number','110px']].forEach(([k,t,w])=>{const i=document.createElement('input');i.type=t;i.value=it[k];i.dataset.k=k;i.style.minWidth=w;i.setAttribute('aria-label',{n:'البند',q:'الكمية',p:'سعر الوحدة'}[k]);if(t==='number'){i.min=0;i.step='any'}tr.insertCell().append(i)});
+tr.insertCell();const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent='✕';b.setAttribute('aria-label','حذف البند');b.onclick=()=>{tr.remove();total()};tr.insertCell().append(b);$('items').append(tr)}
+const items=()=>[...$('items').rows].map(tr=>Object.fromEntries([...tr.querySelectorAll('input')].map(i=>[i.dataset.k,i.value])));
+function total(){[...$('items').rows].forEach((tr,n)=>{const it=items()[n];tr.cells[3].textContent=money((+it.q||0)*(+it.p||0))});
+const v=id=>Math.max(0,+$(id).value||0),parts=items().reduce((t,i)=>t+(+i.q||0)*(+i.p||0),0);
+const direct=parts+v('labor')+v('ship'),cost=direct*(1+v('over')/100),price=cost*(1+v('profit')/100);
+$('result').innerHTML=[['التكلفة',cost],['الربح',price-cost],['سعر البيع',price],['العربون',price*Math.min(v('dep'),100)/100]].map(s=>`<div class="stat">${s[0]}<b>${money(s[1])}</b></div>`).join('');return price}
+function fill(q){$('calc').reset();$('items').textContent='';if(q)FIELDS.forEach(f=>$(f).value=q.fields[f]);(q?q.items:BASE.map(n=>({n,q:1,p:''}))).forEach(itemRow);total()}
+function renderQuotes(){$('quotes').textContent='';if(!quotes.length){$('quotes').innerHTML='<tr><td>لسه مفيش حسبات محفوظة</td></tr>';return}
+quotes.forEach((q,n)=>{const tr=document.createElement('tr');[q.fields.mName,q.fields.mClient,money(q.price)].forEach(v=>tr.insertCell().textContent=v);
+const mk=(t,fn)=>{const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent=t;b.onclick=()=>fn(b);tr.insertCell().append(b)};
+mk('فتح',()=>{fill(q);$('calc').scrollIntoView()});
+mk('حذف',async b=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='تأكيد الحذف';return}quotes.splice(n,1);await save();renderQuotes()});$('quotes').append(tr)})}
+$('calc').addEventListener('input',total);
+$('addItem').onclick=()=>{itemRow();total()};
+$('calc').addEventListener('submit',async e=>{e.preventDefault();quotes.unshift({fields:Object.fromEntries(FIELDS.map(f=>[f,$(f).value])),items:items(),price:total()});await save();renderQuotes();$('note').textContent='الحسبة اتحفظت.'});
+function lock(){key=null;list=[];quotes=[];$('calc').reset();$('items').textContent=$('quotes').textContent=$('result').textContent='';$('rows').textContent=$('stats').textContent='';$('app').hidden=true;$('gate').hidden=false;gate()}
+function idle(){clearTimeout(timer);if(key)timer=setTimeout(lock,5*60*1000)}
+['click','keydown'].forEach(t=>addEventListener(t,idle));
+$('lock').onclick=lock;
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([localStorage.getItem(KEY)],{type:'application/json'}));a.download='mostafa-revenue-backup.json';a.click();$('note').textContent='احفظ الملف في مكان آمن.'};
+$('imp').onchange=async e=>{const file=e.target.files[0];if(!file)return;
+if(read())return $('err').textContent='فيه بيانات على الجهاز، الاسترجاع متاح على جهاز فاضي فقط';
+try{const t=await file.text(),o=JSON.parse(t);if(!o.salt||!o.iv||!o.data)throw 0;localStorage.setItem(KEY,t);$('err').textContent='';gate()}catch(x){$('err').textContent='الملف مش نسخة احتياطية صحيحة'}};
+gate();
+</script>
+</body>
+</html>
